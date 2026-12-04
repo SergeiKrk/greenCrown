@@ -8,10 +8,13 @@ import logging
 import os
 import re
 import signal
+import socket
+import socketserver
 import smtplib
 import ssl
 import threading
 import time
+import unicodedata
 from email.message import EmailMessage
 from email.utils import formataddr
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -92,6 +95,7 @@ class FormServer(ThreadingHTTPServer):
         self.slots = threading.BoundedSemaphore(8)
         self.rate_lock = threading.Lock()
         self.last_sent = {}
+        self.captcha_failed = {}
         self.inflight = set()
 
     def get_request(self):
@@ -114,6 +118,28 @@ class FormServer(ThreadingHTTPServer):
             super().process_request_thread(request, client_address)
         finally:
             self.slots.release()
+
+
+class UnixFormServer(FormServer):
+    address_family = socket.AF_UNIX
+
+    def server_bind(self):
+        socketserver.TCPServer.server_bind(self)
+        self.socket_identity = os.lstat(self.server_address)
+        os.chmod(self.server_address, 0o660)
+        self.server_name = "localhost"
+        self.server_port = 0
+
+    def server_close(self):
+        super().server_close()
+        if not hasattr(self, "socket_identity"):
+            return
+        try:
+            current = os.lstat(self.server_address)
+            if (current.st_dev, current.st_ino) == (self.socket_identity.st_dev, self.socket_identity.st_ino):
+                os.unlink(self.server_address)
+        except FileNotFoundError:
+            pass
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -165,10 +191,16 @@ class Handler(BaseHTTPRequestHandler):
             if len(body) != size:
                 raise ValueError("Incomplete request body")
             fields = parse_qs(body.decode("utf-8"), keep_blank_values=True, max_num_fields=16)
+            if set(fields) != {"FormName", "FormMethod", "FormContact", "form_time", "website", "smart-token"}:
+                raise ValueError("Unexpected fields")
             def field(name, limit):
                 values = fields.get(name, [])
                 if len(values) != 1 or len(values[0]) > limit:
                     raise ValueError("Invalid field")
+                if name in {"FormName", "FormContact"} and any(
+                    unicodedata.category(char) == "Cc" for char in values[0]
+                ):
+                    raise ValueError("Control character in field")
                 return values[0].strip()
             token = field("smart-token", 4096)
             if not token:
@@ -196,20 +228,27 @@ class Handler(BaseHTTPRequestHandler):
             return
         # The loopback-only service relies on Caddy overwriting X-Real-IP.
         try:
-            client_ip = str(ipaddress.ip_address(self.headers.get("X-Real-IP", self.client_address[0])))
+            client_header = self.headers.get("X-Real-IP")
+            if not client_header and not isinstance(self.server, UnixFormServer):
+                client_header = self.client_address[0]
+            client_ip = str(ipaddress.ip_address(client_header or ""))
         except ValueError:
             self.respond(400, "Не удалось определить адрес клиента.")
             return
         with self.server.rate_lock:
             now = time.monotonic()
             self.server.last_sent = {ip: sent for ip, sent in self.server.last_sent.items() if now - sent < 10}
-            if client_ip in self.server.inflight or client_ip in self.server.last_sent:
+            self.server.captcha_failed = {ip: failed for ip, failed in self.server.captcha_failed.items() if now - failed < 2}
+            if (client_ip in self.server.inflight or client_ip in self.server.last_sent
+                    or client_ip in self.server.captcha_failed):
                 self.respond(429, "Слишком много запросов. Попробуйте позже.")
                 return
             self.server.inflight.add(client_ip)
         try:
             try:
                 if not check_captcha(token, self.server.config["CAPTCHA_SERVER_KEY"]):
+                    with self.server.rate_lock:
+                        self.server.captcha_failed[client_ip] = time.monotonic()
                     self.respond(403, "Проверка капчи не пройдена. Попробуйте снова.")
                     return
             except (URLError, OSError, ValueError, http.client.HTTPException):
@@ -242,7 +281,11 @@ def main():
     tls_mode = os.environ.get("SMTP_TLS_MODE", "implicit")
     if tls_mode not in {"implicit", "starttls"}:
         raise SystemExit("SMTP_TLS_MODE must be implicit or starttls")
-    server = FormServer(("127.0.0.1", 18091), Handler)
+    socket_path = os.environ.get("FORM_UNIX_SOCKET")
+    if socket_path:
+        server = UnixFormServer(socket_path, Handler)
+    else:
+        server = FormServer(("127.0.0.1", 18091), Handler)
     server.config = {name: os.environ[name] for name in REQUIRED_ENV}
     server.config["SMTP_TLS_MODE"] = tls_mode
     server.config["MAIL_FROM_NAME"] = os.environ.get("MAIL_FROM_NAME", "")

@@ -1,4 +1,7 @@
 import http.client
+import os
+import socket
+import tempfile
 import smtplib
 import threading
 import time
@@ -27,6 +30,7 @@ class FormTest(unittest.TestCase):
     def setUp(self):
         with self.server.rate_lock:
             self.server.last_sent.clear()
+            self.server.captcha_failed.clear()
             self.server.inflight.clear()
         self.fields = {
             "FormName": "Тестовая форма", "FormMethod": "phone",
@@ -65,7 +69,9 @@ class FormTest(unittest.TestCase):
     def test_invalid_requests(self, captcha, mail):
         for changes in ({"website": "spam"}, {"form_time": "0"}, {"form_time": "bad"},
                         {"FormMethod": "email"}, {"FormMethod": "telegram", "FormContact": "@!"},
-                        {"FormContact": "invalid"}, {"smart-token": ""}):
+                        {"FormContact": "invalid"}, {"smart-token": ""}, {"FormName": "Заявка\nТест"},
+                        {"FormName": "\x00Заявка"}, {"FormContact": "+7 999\n1234567"},
+                        {"extra": "unexpected"}):
             self.assertEqual(self.post(self.fields | changes)[0], 400)
         for origin in (None, "https://green-crown.ru.evil.test", "http://green-crown.ru"):
             self.assertEqual(self.post(origin=origin)[0], 403)
@@ -76,9 +82,14 @@ class FormTest(unittest.TestCase):
 
     @patch.object(form_server, "send_mail")
     @patch.object(form_server, "check_captcha", return_value=False)
-    def test_bad_captcha_allows_retry(self, captcha, mail):
+    def test_bad_captcha_cooldown(self, captcha, mail):
         self.assertEqual(self.post()[0], 403)
+        self.assertEqual(self.post()[0], 429)
+        self.assertEqual(self.post(ip="192.0.2.2")[0], 403)
+        with self.server.rate_lock:
+            self.server.captcha_failed["192.0.2.1"] -= 3
         self.assertEqual(self.post()[0], 403)
+        self.assertEqual(captcha.call_count, 3)
         mail.assert_not_called()
 
     @patch.object(form_server, "send_mail", side_effect=OSError())
@@ -131,6 +142,44 @@ class FormTest(unittest.TestCase):
         self.assertIn("Green Crown", message["From"])
         self.assertIn("Получатель", message["To"])
         self.assertEqual(smtp.send_message.call_args.kwargs["to_addrs"], ["to@example.invalid"])
+
+
+class UnixSocketTest(unittest.TestCase):
+    @patch.object(form_server, "send_mail")
+    @patch.object(form_server, "check_captcha", return_value=True)
+    def test_socket_mode_and_client_address(self, captcha, mail):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "form.sock")
+            server = form_server.UnixFormServer(path, form_server.Handler)
+            server.config = {"CAPTCHA_SERVER_KEY": "test"}
+            server.allowed_origins = {"https://green-crown.ru"}
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                self.assertEqual(os.stat(path).st_mode & 0o777, 0o660)
+                data = urlencode({"FormName": "Тест", "FormMethod": "telegram", "FormContact": "example",
+                                  "form_time": str(int(time.time() * 1000)), "website": "", "smart-token": "test"})
+                def request(include_ip):
+                    sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                    sock.settimeout(3)
+                    sock.connect(path)
+                    header = "X-Real-IP: 192.0.2.3\r\n" if include_ip else ""
+                    request = (f"POST /send.php HTTP/1.0\r\nHost: localhost\r\n"
+                               f"Origin: https://green-crown.ru\r\n{header}"
+                               f"Content-Type: application/x-www-form-urlencoded\r\n"
+                               f"Content-Length: {len(data)}\r\n\r\n{data}")
+                    sock.sendall(request.encode("ascii"))
+                    response = sock.recv(4096)
+                    sock.close()
+                    return response.split(b"\r\n", 1)[0]
+                self.assertIn(b" 400 ", request(False))
+                self.assertIn(b" 303 ", request(True))
+                mail.assert_called_once()
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join()
+            self.assertFalse(os.path.exists(path))
 
 
 if __name__ == "__main__":
