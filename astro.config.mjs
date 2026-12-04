@@ -8,7 +8,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://greencrown.ru/", // Адрес сайта в продакшн-среде
+  site: "https://green-crown.ru/", // Адрес сайта в продакшн-среде
   base: "/", // Для корректной работы относительных путей (особенно при локальной проверке)
   image: {
     service: {

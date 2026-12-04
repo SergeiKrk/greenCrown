@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import TabButton from './TabButton'
 import PhoneIcon from './icons/PhoneIcon'
 import WhatsappIcon from './icons/WhatsappIcon'
@@ -35,14 +35,18 @@ export default function FormOption({ titleForm, idForm }) {
 	const [inputValue, setInputValue] = useState('')
 	const [error, setError] = useState('')
 	const [isSubmitting, setIsSubmitting] = useState(false)
+	const [formTime, setFormTime] = useState('')
 
 	const wrapperRef = useRef(null)
 	const formRef = useRef(null)
 	const captchaContainerRef = useRef(null)
 	const captchaWidgetIdRef = useRef(null)
 
-	const formTime = useMemo(() => Date.now(), [])
 	const activeTab = TABS.find((t) => t.id === activeTabId) || TABS[0]
+
+	useEffect(() => {
+		setFormTime(Date.now())
+	}, [])
 
 	// Load captcha script if not present
 	useEffect(() => {
@@ -141,7 +145,7 @@ export default function FormOption({ titleForm, idForm }) {
 
 			const response = await fetch('/send.php', {
 				method: 'POST',
-				body: formData,
+				body: new URLSearchParams(formData),
 				credentials: 'same-origin'
 			})
 

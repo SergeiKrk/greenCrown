@@ -1,0 +1,70 @@
+name: Build and deploy green-crown.ru
+
+on:
+  push:
+    branches: [new]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: greencrown-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+
+    steps:
+      - name: Check production source
+        run: |
+          test "$GITHUB_REF" = refs/heads/new
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.14.1
+
+      - name: Install dependencies
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+          yarn install --frozen-lockfile
+
+      - name: Build PHP-free site for ann2
+        run: ./hosting/build-staging.sh
+
+      - name: Configure deployment key
+        env:
+          DEPLOY_KEY: ${{ secrets.ANN2_DEPLOY_SSH_KEY }}
+        run: |
+          test -n "$DEPLOY_KEY"
+          install -d -m 700 "$RUNNER_TEMP/ann2-ssh"
+          printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/ann2-ssh/deploy_key"
+          chmod 600 "$RUNNER_TEMP/ann2-ssh/deploy_key"
+
+      - name: Upload site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/new" --jq .object.sha)
+          test "$branch_sha" = "$GITHUB_SHA"
+          {
+            printf '%s\n' "$GITHUB_SHA"
+            tar -C dist -cf - .
+          } | ssh -T -p 22 -i "$RUNNER_TEMP/ann2-ssh/deploy_key" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o GlobalKnownHostsFile=/dev/null \
+            -o UserKnownHostsFile="$GITHUB_WORKSPACE/.github/ann2_known_hosts" \
+            greencrown-ci@62.109.10.75
