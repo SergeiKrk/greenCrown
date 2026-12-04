@@ -214,7 +214,7 @@ class Handler(BaseHTTPRequestHandler):
             if honeypot or elapsed < -60000 or elapsed > 86400000 or not name:
                 raise ValueError("Invalid fields")
             if method in {"phone", "whatsapp"}:
-                if not re.fullmatch(r"(?:\+7|8)[\d\s()\-]{10,}", contact):
+                if not re.fullmatch(r"(?:\+7|8)[0-9 ()\-]{10,}", contact):
                     raise ValueError("Invalid contact")
             elif method == "telegram":
                 if not re.fullmatch(r"@?[a-zA-Z0-9_]{4,32}", contact):
@@ -252,6 +252,8 @@ class Handler(BaseHTTPRequestHandler):
                     self.respond(403, "Проверка капчи не пройдена. Попробуйте снова.")
                     return
             except (URLError, OSError, ValueError, http.client.HTTPException):
+                with self.server.rate_lock:
+                    self.server.captcha_failed[client_ip] = time.monotonic()
                 logging.warning("Captcha validation failed")
                 self.respond(503, "Проверка временно недоступна. Попробуйте позже.")
                 return

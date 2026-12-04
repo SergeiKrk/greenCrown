@@ -214,6 +214,7 @@ export default function FormOption({ titleForm, idForm }) {
 				ref={formRef}
 				action="/send.php"
 				method="POST"
+				data-astro-reload
 				onSubmit={handleSubmit}
 				className="pt-3 text-sm"
 			>
