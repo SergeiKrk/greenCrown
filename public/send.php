@@ -390,6 +390,8 @@ try {
         'Получатель'
     );
 
+    $mail->addAddress('kryukovs.ru@gmail.com');
+
     $mail->isHTML(true);
 
     $mail->Subject =
