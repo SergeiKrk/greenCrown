@@ -43,6 +43,10 @@ function isActivePath(currentPath: string): boolean {
 
 			<!-- Navigation links -->
 			<ul role="menubar" aria-label="Select page" class="header__menu">
+				<li class="mb-2 flex items-center justify-between gap-4 border-b border-neutral-300/50 pb-2 sm:hidden">
+					<a class="whitespace-nowrap font-bold" href="tel:+79170504962">+7 917 050 49 62</a>
+					<Switcher />
+				</li>
 				{
 					navItems.map((item) => (
 						<li role="none" class="header__menu-item">
@@ -103,9 +107,11 @@ function isActivePath(currentPath: string): boolean {
 			</ul>
 
 			<!-- Theme Switcher -->
-			<Switcher />
+			<div class="hidden sm:flex">
+				<Switcher />
+			</div>
 
-			<div class="order-20 flex shrink-0 items-center justify-center max-sm:w-full 2xl:order-last">
+			<div class="order-20 hidden shrink-0 items-center justify-center sm:flex 2xl:order-last">
 				<div class="w-full sm:w-auto">
 					<ul class="flex items-center justify-center gap-3 lg:gap-6">
 						<li><a class="whitespace-nowrap text-sm font-bold sm:text-base" href="tel:+79170504962"> +7 917 050 49 62</a></li><li
@@ -167,7 +173,7 @@ function isActivePath(currentPath: string): boolean {
 		@apply flex flex-auto items-center gap-2 whitespace-nowrap py-3 font-headings text-2xl font-black tracking-wider focus:outline-none;
 	}
 	.header__nav {
-		@apply flex min-h-[5.5rem] items-stretch gap-x-3 font-medium max-sm:flex-wrap max-sm:pb-2 sm:h-[5.5rem] sm:gap-x-6 text-neutral-700 2xl:justify-between dark:text-neutral-50;
+		@apply flex h-[5.5rem] items-stretch gap-x-3 font-medium sm:gap-x-6 text-neutral-700 2xl:justify-between dark:text-neutral-50;
 	}
 	.header__menu {
 		@apply invisible absolute left-0 top-0 z-[-1] ml-auto h-dvh w-full justify-center overflow-hidden overflow-y-auto overscroll-contain bg-white/90 px-8 py-[6rem] font-medium opacity-0 transition-[opacity,visibility] duration-300 2xl:visible 2xl:relative 2xl:top-0 2xl:z-0 2xl:flex 2xl:h-full 2xl:w-auto 2xl:items-stretch 2xl:overflow-visible 2xl:bg-white/0 2xl:px-0 2xl:py-0 2xl:pt-0 2xl:opacity-100 dark:bg-neutral-900/90 2xl:dark:bg-transparent;
