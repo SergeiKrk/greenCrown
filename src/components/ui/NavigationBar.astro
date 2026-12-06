@@ -105,25 +105,25 @@ function isActivePath(currentPath: string): boolean {
 			<!-- Theme Switcher -->
 			<Switcher />
 
-			<div class="flex shrink-0 items-center gap-6 2xl:order-last">
-				<div class="hidden 2xl:block">
-					<ul class="flex items-center gap-6">
-						<li><a class="text-md whitespace-nowrap font-bold" href="tel:+79170504962"> +7 917 050 49 62</a></li><li
+			<div class="order-20 flex shrink-0 items-center justify-center max-sm:w-full 2xl:order-last">
+				<div class="w-full sm:w-auto">
+					<ul class="flex items-center justify-center gap-3 lg:gap-6">
+						<li><a class="whitespace-nowrap text-sm font-bold sm:text-base" href="tel:+79170504962"> +7 917 050 49 62</a></li><li
 							class="flex items-center justify-center"
 						>
 							<span
-								class="absolute h-[40px] w-[40px] animate-ping rounded-full bg-[#7B68EE] opacity-70"
+								class="absolute size-8 animate-ping sm:size-10 rounded-full bg-[#7B68EE] opacity-70"
 							></span>
 							<a
 								class="z-10"
 								aria-label="max"
 								href="https://max.ru/u/f9LHodD0cOLhygV1eu86Pv2nQKP5YfHMa554zaTMrns8D89x0eOf3CRTDDg"
 							>
-								<img src="/imgs/MAX.svg" alt="Max" class="h-10 w-10 rounded-full" />
+								<img src="/imgs/MAX.svg" alt="Max" class="size-8 rounded-full sm:size-10" />
 							</a>
 						</li><li class="flex items-center justify-center">
 							<a class="z-10" aria-label="telegram" href="https://t.me/GREENCROVN">
-								<svg viewBox="0 0 256 256" astro-icon="logos:telegram" class="h-10"
+								<svg viewBox="0 0 256 256" astro-icon="logos:telegram" class="size-8 sm:size-10"
 									><path
 										d="M128 0C57.307 0 0 57.307 0 128s57.307 128 128 128 128-57.307 128-128S198.693 0 128 0z"
 										fill="#40B3E0"></path><path
@@ -137,7 +137,7 @@ function isActivePath(currentPath: string): boolean {
 							</a>
 						</li><li>
 							<a aria-label="whatsapp" href="https://wa.me/79170504962">
-								<svg viewBox="0 0 256 256" astro-icon="logos:whatsapp" class="h-10"
+								<svg viewBox="0 0 256 256" astro-icon="logos:whatsapp" class="size-8 sm:size-10"
 									><path
 										d="m67.663 221.823 4.185 2.093c17.44 10.463 36.971 15.346 56.503 15.346 61.385 0 111.609-50.224 111.609-111.609 0-29.297-11.859-57.897-32.785-78.824-20.927-20.927-48.83-32.785-78.824-32.785-61.385 0-111.61 50.224-110.912 112.307 0 20.926 6.278 41.156 16.741 58.594l2.79 4.186-11.16 41.156 41.853-10.464z"
 										fill="#00E676"></path><path
@@ -167,7 +167,7 @@ function isActivePath(currentPath: string): boolean {
 		@apply flex flex-auto items-center gap-2 whitespace-nowrap py-3 font-headings text-2xl font-black tracking-wider focus:outline-none;
 	}
 	.header__nav {
-		@apply flex h-[5.5rem] items-stretch gap-6 font-medium text-neutral-700 2xl:justify-between dark:text-neutral-50;
+		@apply flex min-h-[5.5rem] items-stretch gap-x-3 font-medium max-sm:flex-wrap max-sm:pb-2 sm:h-[5.5rem] sm:gap-x-6 text-neutral-700 2xl:justify-between dark:text-neutral-50;
 	}
 	.header__menu {
 		@apply invisible absolute left-0 top-0 z-[-1] ml-auto h-dvh w-full justify-center overflow-hidden overflow-y-auto overscroll-contain bg-white/90 px-8 py-[6rem] font-medium opacity-0 transition-[opacity,visibility] duration-300 2xl:visible 2xl:relative 2xl:top-0 2xl:z-0 2xl:flex 2xl:h-full 2xl:w-auto 2xl:items-stretch 2xl:overflow-visible 2xl:bg-white/0 2xl:px-0 2xl:py-0 2xl:pt-0 2xl:opacity-100 dark:bg-neutral-900/90 2xl:dark:bg-transparent;
