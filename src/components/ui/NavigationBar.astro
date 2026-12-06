@@ -65,9 +65,9 @@ function isActivePath(currentPath: string): boolean {
 									</span>
 									<div class="header__submenu">
 										<div role="none" class="header__submenu-item">
-											<div class="flex flex-col lg:flex-row">
+											<div class="flex flex-col 2xl:flex-row">
 												{item.submenu.map((subItem) => (
-													<div class="lg:min-w-52">
+													<div class="2xl:min-w-52">
 														<a
 															href={subItem.link}
 															role="menuitem"
@@ -105,10 +105,10 @@ function isActivePath(currentPath: string): boolean {
 			<!-- Theme Switcher -->
 			<Switcher />
 
-			<div class="flex items-center gap-6 lg:order-last">
-				<div class="hidden lg:block">
+			<div class="flex shrink-0 items-center gap-6 2xl:order-last">
+				<div class="hidden 2xl:block">
 					<ul class="flex items-center gap-6">
-						<li><a class="text-md font-bold" href="tel:+79170504962"> +7 917 050 49 62</a></li><li
+						<li><a class="text-md whitespace-nowrap font-bold" href="tel:+79170504962"> +7 917 050 49 62</a></li><li
 							class="flex items-center justify-center"
 						>
 							<span
@@ -155,52 +155,52 @@ function isActivePath(currentPath: string): boolean {
 
 <style>
 	.header {
-		@apply sticky top-0 z-20 w-full animate-fadeInShadowLight [animation-range:0%_20rem] [animation-timeline:scroll()] before:absolute after:absolute after:left-0 after:top-full after:z-10 after:block after:h-px after:w-full lg:after:hidden dark:animate-fadeInShadowDark dark:[animation-range:0%_20rem] dark:[animation-timeline:scroll()];
+		@apply sticky top-0 z-20 w-full animate-fadeInShadowLight [animation-range:0%_20rem] [animation-timeline:scroll()] before:absolute after:absolute after:left-0 after:top-full after:z-10 after:block after:h-px after:w-full 2xl:after:hidden dark:animate-fadeInShadowDark dark:[animation-range:0%_20rem] dark:[animation-timeline:scroll()];
 	}
 	.header:before {
-		@apply block h-full w-full bg-white/90 lg:backdrop-blur-sm dark:bg-neutral-900/90;
+		@apply block h-full w-full bg-white/90 2xl:backdrop-blur-sm dark:bg-neutral-900/90;
 	}
 	.header__container {
-		@apply relative mx-auto max-w-full px-6 lg:max-w-5xl xl:max-w-7xl 2xl:max-w-[96rem];
+		@apply relative mx-auto max-w-[96rem] px-4 sm:px-6;
 	}
 	.header__logo {
 		@apply flex flex-auto items-center gap-2 whitespace-nowrap py-3 font-headings text-2xl font-black tracking-wider focus:outline-none;
 	}
 	.header__nav {
-		@apply flex h-[5.5rem] items-stretch gap-6 font-medium text-neutral-700 lg:justify-between dark:text-neutral-50;
+		@apply flex h-[5.5rem] items-stretch gap-6 font-medium text-neutral-700 2xl:justify-between dark:text-neutral-50;
 	}
 	.header__menu {
-		@apply invisible absolute left-0 top-0 z-[-1] ml-auto h-dvh w-full justify-center overflow-hidden overflow-y-auto overscroll-contain bg-white/90 px-8 py-[6rem] font-medium opacity-0 transition-[opacity,visibility] duration-300 lg:visible lg:relative lg:top-0 lg:z-0 lg:flex lg:h-full lg:w-auto lg:items-stretch lg:overflow-visible lg:bg-white/0 lg:px-0 lg:py-0 lg:pt-0 lg:opacity-100 dark:bg-neutral-900/90 dark:lg:bg-transparent;
+		@apply invisible absolute left-0 top-0 z-[-1] ml-auto h-dvh w-full justify-center overflow-hidden overflow-y-auto overscroll-contain bg-white/90 px-8 py-[6rem] font-medium opacity-0 transition-[opacity,visibility] duration-300 2xl:visible 2xl:relative 2xl:top-0 2xl:z-0 2xl:flex 2xl:h-full 2xl:w-auto 2xl:items-stretch 2xl:overflow-visible 2xl:bg-white/0 2xl:px-0 2xl:py-0 2xl:pt-0 2xl:opacity-100 dark:bg-neutral-900/90 2xl:dark:bg-transparent;
 	}
 	.header__menu--open {
 		@apply visible opacity-100 backdrop-blur-sm;
 	}
 	.header__menu-item {
-		@apply relative flex cursor-pointer flex-col items-stretch lg:flex-row;
+		@apply relative flex cursor-pointer flex-col items-stretch 2xl:flex-row;
 	}
 	.header__menu-link {
-		@apply relative flex items-center gap-1 py-4 transition-colors duration-300 hover:text-teal-700 focus:text-primary-600 focus:outline-none focus-visible:outline-none lg:px-2 2xl:px-6 [&.active]:text-teal-700;
+		@apply relative flex items-center gap-1 py-4 transition-colors duration-300 hover:text-teal-700 focus:text-primary-600 focus:outline-none focus-visible:outline-none 2xl:whitespace-nowrap 2xl:px-2 [&.active]:text-teal-700;
 	}
 	.header__submenu-link {
-		@apply relative flex justify-items-end gap-1 transition-colors duration-300 hover:text-teal-700 focus:text-primary-600 focus:outline-none focus-visible:outline-none lg:py-0 [&.active]:text-teal-700;
+		@apply relative flex justify-items-end gap-1 transition-colors duration-300 hover:text-teal-700 focus:text-primary-600 focus:outline-none focus-visible:outline-none 2xl:py-0 [&.active]:text-teal-700;
 	}
 	.header__menu-chevron {
 		@apply h-4 w-4 transition-transform [.header\_\_menu-item.open_&]:rotate-180;
 	}
 	.header__submenu {
-		@apply left-0 top-full hidden animate-dropdown rounded bg-neutral-300/10 px-4 lg:absolute lg:-left-[820px] lg:min-w-[1050px] lg:rounded-t-none lg:bg-white/90 lg:p-0 lg:shadow-lg lg:shadow-neutral-700/5 lg:backdrop-blur-sm dark:bg-neutral-500/10 lg:dark:bg-neutral-900/90 lg:dark:shadow-neutral-950/50 [.header\_\_menu-item.open_&]:block;
+		@apply left-0 top-full hidden animate-dropdown rounded bg-neutral-300/10 px-4 2xl:absolute 2xl:-left-[820px] 2xl:min-w-[1050px] 2xl:rounded-t-none 2xl:bg-white/90 2xl:p-0 2xl:shadow-lg 2xl:shadow-neutral-700/5 2xl:backdrop-blur-sm dark:bg-neutral-500/10 2xl:dark:bg-neutral-900/90 2xl:dark:shadow-neutral-950/50 [.header\_\_menu-item.open_&]:block;
 	}
 	.header__submenu-item {
 		@apply hidden [.header\_\_menu-item.open_&]:block;
 	}
 	.header__submenu-link {
-		@apply py-2 pl-8 pr-2 hover:text-teal-700 lg:text-sm [.header\_\_menu-item.open_&]:flex;
+		@apply py-2 pl-8 pr-2 hover:text-teal-700 2xl:text-sm [.header\_\_menu-item.open_&]:flex;
 	}
 	.header__toggle-checkbox {
 		@apply hidden;
 	}
 	.header__toggle {
-		@apply relative order-10 block h-10 w-10 self-center lg:hidden [&--open]:visible [&--open]:opacity-100;
+		@apply relative order-10 block h-10 w-10 shrink-0 self-center 2xl:hidden [&--open]:visible [&--open]:opacity-100;
 	}
 	.header__toggle-inner {
 		@apply absolute left-1/2 top-1/2 w-6 -translate-x-1/2 -translate-y-1/2 transform;
