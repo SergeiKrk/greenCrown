@@ -5,10 +5,10 @@ const { titleBtnz, idForm, titleForm } = Astro.props
 
 <button
 	class="inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap rounded border border-emerald-500 px-4 text-xs font-medium tracking-wide text-emerald-500 transition duration-300 hover:shadow-xl hover:shadow-emerald-500/10 focus:border-emerald-700 focus:text-emerald-700 focus-visible:outline-none disabled:cursor-not-allowed disabled:border-emerald-300 disabled:text-emerald-300 disabled:shadow-none"
-	onclick={`my_modal_${idForm}.showModal()`}>{titleBtnz}</button
+	onclick={`document.body.appendChild(my_modal_${idForm}); my_modal_${idForm}.show()`}>{titleBtnz}</button
 >
 
-<dialog id={`my_modal_${idForm}`} class="modal">
+<dialog id={`my_modal_${idForm}`} class="modal bg-black/40" onkeydown="if (event.key === 'Escape') this.close()">
 	<div class="modal-box bg-white dark:bg-slate-700">
 		<h3 class="text-lg font-bold">Оставить заявку</h3>
 

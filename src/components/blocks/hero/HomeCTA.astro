@@ -41,12 +41,12 @@ const titleForm = 'uiiufhe'
 			<h1><strong>Служба</strong> ухода за зелеными насаждениями</h1>
 			<p class="pb-0 text-lg">Лечение деревьев, защита от вредителей, озеленение и уход</p>
 
-			<!-- Open the modal using ID.showModal() method -->
+			<!-- The dialog stays below the SmartCaptcha challenge layer. -->
 			<button
 				class="btn bg-primary-500 text-white hover:bg-primary-200"
-				onclick="my_modal_2.showModal()">Заказать консультацию</button
+				onclick="document.body.appendChild(my_modal_2); my_modal_2.show()">Заказать консультацию</button
 			>
-			<dialog id="my_modal_2" class="modal">
+			<dialog id="my_modal_2" class="modal bg-black/40" onkeydown="if (event.key === 'Escape') this.close()">
 				<div class="modal-box bg-white dark:bg-slate-700">
 					<h3 class="text-lg font-bold">Оставить заявку</h3>
 
