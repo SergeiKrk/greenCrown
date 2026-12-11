@@ -207,6 +207,7 @@ const images = [
 
 <Layout title={SEO.title} description={SEO.description}>
 	<Hero title={header.title} text={header.text} heroImg={heroImg} />
+	<h2 class="sr-only">Лечение по видам деревьев</h2>
 	<section
 		class="mt-42 mx-auto mb-6 max-w-[1200px] bg-neutral-100/80 p-6 2xl:mb-0 2xl:mt-12 2xl:bg-white dark:bg-neutral-900"
 		aria-multiselectable="false"
@@ -295,7 +296,7 @@ const images = [
 	</Section>
 	<SidebarContent classes="bg-neutral-50 dark:bg-neutral-900">
 		<div slot="sidebar">
-			<a href="/#obsledovanie-derevev"><h2 class="lg:text-2xl">Обследование деревьев</h2></a>
+			<a href="/obsledovanie-derevev/"><h2 class="lg:text-2xl">Обследование деревьев</h2></a>
 			<p class="mt-6">
 				Осмотр и диагностика деревьев с выездом на объект в удобное для вас время. Оценим состояние
 				деревьев, выявим проблемы и дадим рекомендации для их сохранения и ухода.
@@ -332,7 +333,7 @@ const images = [
 					<li>Корни: анализ видимых корней на предмет обнажения или повреждений.</li>
 				</ul>
 			</p>
-			<h3 class="lg:text-2xl">Инструментальная диагнозтика</h3>
+			<h3 class="lg:text-2xl">Инструментальная диагностика</h3>
 			<p>
 				Определение внутренней прочности ствола с помощью зондирования. Использование переносного
 				томографа для выявления внутренних полостей и гнили. Анализы на патогены: лабораторные
@@ -393,7 +394,7 @@ const images = [
 
 			<h3 class="lg:text-2xl">Вредители и насекомые</h3>
 			<p>
-				<a href="/obrabotka-derevev-ot-nasekomyh">Обработка от насекомых и вредителей</a> важна для предотвращения
+				<a href="/obrabotka-dereva-ot-vreditelej/">Обработка от насекомых и вредителей</a> важна для предотвращения
 				серьезных повреждений и потери деревьев. Профессиональные методы включают опрыскивание инсектицидами,
 				инъекционные процедуры и установку ловушек.
 			</p>
@@ -542,7 +543,7 @@ const images = [
 	</div>
 	<Certificates />
 	<FAQ
-		title="ЧаВо"
+		title="Часто задаваемые вопросы"
 		text="Здесь мы собрали все популярные вопросу по теме лечения деревьев. Если у вас останутся вопросы, оставьте заявку на консультацию 👇."
 		data={faqIntegrations}
 	/>

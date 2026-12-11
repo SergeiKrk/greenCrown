@@ -15,7 +15,7 @@ import { getCollection } from 'astro:content'
 const allPosts = await getCollection('blog')
 ---
 
-<Layout>
-	<Hero title="Tags" />
+<Layout noindex title="Темы блога Green Crown" description="Темы статей Green Crown об уходе за садом и деревьями.">
+	<Hero title="Темы блога" />
 	<BlogPosts data={allPosts} />
 </Layout>

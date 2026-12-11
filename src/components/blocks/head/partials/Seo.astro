@@ -18,23 +18,24 @@ type Props = {
 	noindex?: boolean
 }
 
-const { title, description, ogImage, canonical, noindex } = Astro.props
+const { title, description, ogImage, noindex } = Astro.props
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
+const imageUrl = ogImage ? new URL(ogImage, canonicalUrl).href : undefined
 ---
 
 <Fragment>
 	<title>{title}</title>
 	<meta name="description" content={description} />
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={Astro.url} />
+	<meta property="og:url" content={canonicalUrl} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
-	<meta property="og:image" content={ogImage} />
+	<meta property="og:image" content={imageUrl} />
 	<meta property="twitter:card" content="summary_large_image" />
-	<meta property="twitter:url" content={Astro.url} />
+	<meta property="twitter:url" content={canonicalUrl} />
 	<meta property="twitter:title" content={title} />
 	<meta property="twitter:description" content={description} />
-	<meta property="twitter:image" content={ogImage} />
-	<link rel="canonical" href={Astro.url} />
-	{canonical && <link rel="canonical" href={Astro.url} item-prop="url" />}
-	{noindex && <meta name="robots" content="noindex,nofollow" />}
+	<meta property="twitter:image" content={imageUrl} />
+	<link rel="canonical" href={canonicalUrl} />
+	{noindex && <meta name="robots" content="noindex" />}
 </Fragment>

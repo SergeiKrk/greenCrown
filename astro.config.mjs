@@ -18,7 +18,9 @@ export default defineConfig({
   integrations: [
     tailwind(),
     icon(),
-    sitemap(),
+    sitemap({
+      filter: (page) => !/^\/(?:zayavka-otpravlena|blog\/tags)(?:\/|$)/.test(new URL(page).pathname),
+    }),
     react(),
     partytown({
       config: {

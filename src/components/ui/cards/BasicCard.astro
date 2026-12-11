@@ -24,6 +24,7 @@ import CardBody from './partials/CardBody.astro'
 type Props = {
 	title?: string
 	subtitle?: string
+	heading?: 'h2' | 'h3'
 	titleSize?: 'sm' | 'base' | 'lg' | 'xl'
 	image?: any
 	icon?: string
@@ -31,7 +32,7 @@ type Props = {
 	type?: 'image-top' | 'image-bottom'
 	classes?: string
 }
-const { title = '', subtitle, titleSize = 'xl', image, icon, link, type, classes } = Astro.props
+const { title = '', subtitle, titleSize = 'xl', heading: Heading = 'h2', image, icon, link, type, classes } = Astro.props
 ---
 
 <Card classes={classes} link={link}>
@@ -57,7 +58,7 @@ const { title = '', subtitle, titleSize = 'xl', image, icon, link, type, classes
 	<CardBody>
 		{
 			title && (
-				<h2 class:list={[['text-' + `${titleSize} ` + `lg:text` + `${titleSize}`]]}>{title}</h2>
+				<Heading class:list={[['text-' + `${titleSize} ` + `lg:text` + `${titleSize}`]]}>{title}</Heading>
 			)
 		}
 		{subtitle && <p>{subtitle}</p>}
