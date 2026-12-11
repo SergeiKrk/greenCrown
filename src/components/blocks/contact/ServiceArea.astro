@@ -5,12 +5,18 @@ import { serviceAreas } from '../../../config/serviceArea'
 <section class="bg-neutral-50 dark:bg-neutral-950/80" aria-labelledby="service-area-title">
 	<div class="mx-auto max-w-5xl px-6 py-10 lg:py-14">
 		<h2 id="service-area-title" class="text-center"><strong>Куда</strong> выезжаем</h2>
-		<ul role="list" class="mt-6 flex list-none flex-wrap justify-center gap-3 text-neutral-700 dark:text-neutral-200">
+		<ul role="list" class="mt-6 flex list-none flex-wrap justify-center text-neutral-700 dark:text-neutral-200">
 			{serviceAreas.map((name) => (
-				<li class="rounded bg-white px-4 py-2 shadow-md shadow-slate-200 dark:bg-[#050A16] dark:shadow-slate-950">
+				<li class="service-area-chip rounded bg-white px-4 py-2 shadow-md shadow-slate-200 dark:bg-[#050A16] dark:shadow-slate-950">
 					{name}
 				</li>
 			))}
 		</ul>
 	</div>
 </section>
+
+<style>
+	.service-area-chip {
+		margin: 0.375rem;
+	}
+</style>
