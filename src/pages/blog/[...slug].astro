@@ -18,8 +18,23 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props
 const { Content } = await entry.render()
+const articleUrl = 'https://green-crown.ru/blog/borshchevik-opasnyj-zahvatchik/'
+const structuredData = entry.slug === 'borshchevik-opasnyj-zahvatchik' ? {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	'@id': articleUrl + '#article-body',
+	url: articleUrl + '#article-body',
+	mainEntityOfPage: articleUrl,
+	headline: entry.data.title,
+	description: entry.data.description,
+	datePublished: entry.data.pubDate.toISOString(),
+	image: new URL(entry.data.image, articleUrl).href,
+	author: { '@type': 'Person', name: entry.data.author },
+	publisher: { '@type': 'Organization', '@id': 'https://green-crown.ru/#organization', name: 'Green Crown' },
+	inLanguage: 'ru'
+} : undefined
 ---
 
-<Layout frontmatter={entry.data}>
+<Layout frontmatter={entry.data} structuredData={structuredData}>
 	<Content />
 </Layout>

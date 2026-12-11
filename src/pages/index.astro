@@ -14,6 +14,7 @@ import Feature from '../components/blocks/features/FeatureList.astro'
 import Testimonials from '../components/blocks/Testimonials.astro'
 import FAQ from '../components/blocks/FAQ/Basic.astro'
 import YaMetric from '../components/ui/YaMetric.astro'
+import { serviceAreas } from '../config/serviceArea'
 // - SEO
 const SEO = {
 	title: 'Уход за зелеными насаждениями: Защита и обработка деревьев',
@@ -23,6 +24,16 @@ const SEO = {
 ---
 
 <Layout title={SEO.title} description={SEO.description}>
+	<script type="application/ld+json" set:html={JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Organization',
+		'@id': 'https://green-crown.ru/#organization',
+		name: 'Green Crown',
+		url: 'https://green-crown.ru/',
+		logo: 'https://green-crown.ru/logoGreenCrown.png',
+		telephone: '+79170504962',
+		areaServed: serviceAreas
+	})} />
 	<Hero />
 	<Features />
 	<Feature />

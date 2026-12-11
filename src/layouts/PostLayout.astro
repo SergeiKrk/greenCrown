@@ -1,6 +1,6 @@
 ---
 // Imports
-const { frontmatter } = Astro.props
+const { frontmatter, structuredData } = Astro.props
 
 //Layout Components
 import Layout from './Layout.astro'
@@ -19,7 +19,10 @@ const SEO = {
 <Layout title={SEO.title} description={SEO.description}>
 	<BlogPostHero tags={frontmatter.tags} title={frontmatter.title} />
 
-	<div class="post-body basic-text basic-text--lg">
+	<div id="article-body" class="post-body basic-text basic-text--lg">
+		{structuredData && (
+			<script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+		)}
 		<slot />
 	</div>
 </Layout>

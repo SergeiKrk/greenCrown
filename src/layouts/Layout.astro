@@ -7,6 +7,7 @@ import Footer from '../components/ui/Footer.astro'
 import Modal from '../components/blocks/modal/SignUp.astro'
 import Header from '../components/blocks/head/Header.astro'
 import Feedback from '../components/ui/FeedbackWidget.astro'
+import ServiceArea from '../components/blocks/contact/ServiceArea.astro'
 // Scripts
 import Scriprs from '../components/scripts/LocalScripts.astro'
 // Styles
@@ -16,6 +17,7 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/outfit'
 // Data
 import { configData } from '../config/config'
+import { serviceAreas, serviceNames } from '../config/serviceArea'
 
 // Props
 type Props = {
@@ -26,6 +28,19 @@ type Props = {
 }
 // Page Metadata
 const { title, description, ogImage, noindex } = Astro.props
+const pagePath = Astro.url.pathname.replace(/\/$/, '')
+const serviceName = serviceNames[pagePath]
+const showServiceArea = serviceName || pagePath === '/about'
+const serviceUrl = new URL(`${pagePath}/`, Astro.site)
+const serviceSchema = serviceName && {
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	'@id': new URL('#service', serviceUrl).href,
+	name: serviceName,
+	url: serviceUrl.href,
+	provider: { '@type': 'Organization', '@id': 'https://green-crown.ru/#organization', name: 'Green Crown' },
+	areaServed: serviceAreas
+}
 ---
 
 <!doctype html>
@@ -39,7 +54,11 @@ const { title, description, ogImage, noindex } = Astro.props
 	>
 		<NavigationBar />
 		<Main>
+			{serviceSchema && (
+				<script type="application/ld+json" set:html={JSON.stringify(serviceSchema).replace(/</g, '\\u003c')} />
+			)}
 			<slot />
+			{showServiceArea && <ServiceArea />}
 		</Main>
 		<Footer />
 		<Modal />
