@@ -12,6 +12,7 @@ export interface FooterAbout {
 	title: string
 	aboutText: string
 	logo: Logo
+	address?: string
 	ip?: string
 	inn?: string
 	ogrn?: string
@@ -42,6 +43,7 @@ export const footerNavigationData: FooterData = {
 		title: 'Foxi.',
 		aboutText:
 			'Сохраним красоту и силу ваших деревьев и растений. Комплексный уход и защита зеленых насаждения на вашем участке.',
+		address: 'г. Московский, 1-й микрорайон, 32А, этаж 1 (напротив пункта выдачи LAMODA)',
 		logo: {
 			src: '../../assets/logoGreenCrown.png',
 			alt: 'Green Crown (Зеленая крона) - ЛЕЧЕНИЕ РАСТЕНИЙ и БЕРЕЖНЫЙ УХОД',

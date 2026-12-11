@@ -35,6 +35,7 @@ const { footerAbout, footerColumns, subFooter } = footerNavigationData
 					<p>
 						{footerAbout.aboutText}
 					</p>
+					{footerAbout.address && <p>Адрес: {footerAbout.address}</p>}
 					<p>{footerAbout.ip}</p>
 					<p>{footerAbout.inn}</p>
 					<p>{footerAbout.ogrn}</p>
