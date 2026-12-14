@@ -32,14 +32,14 @@ import Certificates from '../components/blocks/Certificates.astro'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Опрыскивание деревьев - Весенняя обработка плодовых деревьев в саду',
+	title: 'Опрыскивание деревьев в Москве и области',
 	description:
-		'Профессиональное опрыскивание деревьев. Сезонная обработка сада для защиты от вредителей и болезней. Узнайте цены на сайте'
+		'Весенняя и сезонная обработка деревьев и кустарников от вредителей и болезней. Подбираем сроки опрыскивания плодового сада с учётом стадии развития растений.'
 }
 // - Page Header
 const header = {
 	title: 'Опрыскивание <strong>деревьев</strong>',
-	text: 'Профессиональное опрыскивание деревьев и кустарников на вашем участке. Сезонная обработка сада для защиты от вредителей и болезней.'
+	text: 'Опрыскиваем деревья и кустарники от вредителей и болезней. Срок обработки подбираем по состоянию растений и стадии их развития.'
 }
 
 const images = [
@@ -75,11 +75,11 @@ const images = [
 						<blockquote class="p-6 leading-relaxed">
 							<p class="mb-2 text-sm font-light">
 								<i>
-									Закажите опрыскивание деревьев сегодня - обеспечьте своему саду надежную защиту!
+									Хотите обработать сад весной или заметили вредителей в течение сезона? Обсудим, когда провести опрыскивание.
 								</i>
 							</p>
 							<p class="mt-1">
-								<span class="font-bold">Оставьте заявку на бесплатную консультацию </span><span
+								<span class="font-bold">Оставьте заявку на консультацию </span><span
 									class="hidden lg:inline-block"
 								>
 									👉</span
@@ -131,9 +131,7 @@ const images = [
 		</div>
 		<div class="basic-text">
 			<p>
-				Хотите красивый и урожайный сад? Профессиональное опрыскивание деревьев поможет защитить их
-				от вредителей и болезней. Мы используем современные и безопасные средства, чтобы ваши
-				растения росли крепкими и красивыми.
+				Весенняя обработка деревьев помогает защитить сад до начала активного сезона. В течение года необходимость опрыскивания оцениваем по состоянию растений.
 			</p>
 			<p>
 				Опрыскивание проводим в строго определенные сроки. Наши специалисты подбирают состав и
@@ -142,32 +140,32 @@ const images = [
 			</p>
 			<p>
 				Работаем с участками любой площади. Обрабатываем деревья в частных дворах, на дачах и в
-				питомниках. Гарантируем качественный результат и строго соблюдаем технологию.
+				питомниках. Состав и дозировку подбираем под задачу обработки.
 			</p>
 		</div>
 	</SidebarContent>
 	<SidebarContent>
 		<div slot="sidebar">
 			<p class="lg:mt-14">
-				<i>Оставьте заявку на опрыскивание деревьев и получите подробную консультацию бесплатно!</i>
+				<i>Расскажите, какие деревья нужно обработать и что вы заметили на листьях, побегах или плодах.</i>
 			</p>
 			<FeedbackFormButton
-				titleBtnz="Заказать"
+				titleBtnz="Обсудить опрыскивание"
 				idForm="3"
 				titleForm=`${SEO.title}. Блок: Оставьте заявку на опрыскивание`
 			/>
 		</div>
 		<div class="basic-text">
-			<h3 class="lg:text-2xl">Преимущества профессионального опрыскивания</h3>
-			<p>Здоровье деревьев – это здоровье вашего сада. Доверьтесь профессионалам!</p>
+			<h2 class="lg:text-2xl">Что учитываем при опрыскивании плодового сада</h2>
+			<p>При подборе обработки учитываем, какие растения растут рядом и на какой стадии развития они находятся.</p>
 			<ul>
 				<li>Эффективная защита от вредителей и болезней.</li>
-				<li>Безопасные препараты, которые не вредят растениям и людям.</li>
+				<li>Подбор препарата с учётом культуры и цели обработки.</li>
 				<li>Точная дозировка и обработка с учетом особенностей деревьев.</li>
-				<li>Экономия времени и гарантированный результат.</li>
+				<li>Сроки повторного опрыскивания, если оно потребуется.</li>
 			</ul>
 			<p>
-				<i>С нами ваш сад будет в надежных руках!</i>
+				<i>Перед выездом можно уточнить сроки и стоимость обработки.</i>
 			</p>
 		</div>
 	</SidebarContent>
@@ -199,7 +197,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Опрыскивание деревьев в Москве и области</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -217,10 +216,12 @@ const images = [
 								>Цена, ₽</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Опрыскивание 10-20 деревьев и кустарников</td
+								>Опрыскивание 10-20 деревьев и кустарников</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -232,9 +233,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Профилактика и лечение. В результате здоровье и рост всех деревьев и кустарников</td
+								>Профилактика и лечение. В результате здоровье и рост всех деревьев и кустарников</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -246,10 +247,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
 								>Защита и стимуляция роста. Комплексное решение для лечения, профилактики и
-								стимуляции роста деревьев и кустов.</td
+								стимуляции роста деревьев и кустов.</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -289,8 +290,8 @@ const images = [
 	</div>
 	<Certificates />
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме опрыскивания деревьев. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Ответы на вопросы о сезонном опрыскивании деревьев."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="профессиональному опрыскиванию деревьев и кустарников" titleForm={SEO.title} />

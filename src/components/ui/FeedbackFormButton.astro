@@ -8,9 +8,9 @@ const { titleBtnz, idForm, titleForm } = Astro.props
 	onclick={`document.body.appendChild(my_modal_${idForm}); my_modal_${idForm}.show()`}>{titleBtnz}</button
 >
 
-<dialog id={`my_modal_${idForm}`} class="modal bg-black/40" onkeydown="if (event.key === 'Escape') this.close()">
+<dialog id={`my_modal_${idForm}`} aria-labelledby={`my_modal_title_${idForm}`} class="modal bg-black/40" onkeydown="if (event.key === 'Escape') this.close()">
 	<div class="modal-box bg-white dark:bg-slate-700">
-		<h3 class="text-lg font-bold">Оставить заявку</h3>
+		<p id={`my_modal_title_${idForm}`} class="text-lg font-bold">Оставить заявку</p>
 
 		<FormOption idForm={idForm} titleForm={titleForm} client:load />
 	</div>

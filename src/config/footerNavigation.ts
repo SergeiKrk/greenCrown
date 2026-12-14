@@ -60,7 +60,7 @@ export const footerNavigationData: FooterData = {
 			subCategories: [
 				{
 					subCategory: 'Лечение деревьев',
-					subCategoryLink: '/#'
+					subCategoryLink: '/lechenie-derevev/'
 				},
 				{ subCategory: 'Обследование деревьев', subCategoryLink: '/obsledovanie-derevev' },
 				{ subCategory: 'Лечение плодовых', subCategoryLink: '/lechenie-plodovyh' },

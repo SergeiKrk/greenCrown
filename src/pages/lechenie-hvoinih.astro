@@ -27,15 +27,17 @@ import { Image } from 'astro:assets'
 import Certificates from '../components/blocks/Certificates.astro'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
+const minimumServicePrice = 10_000
+const minimumPriceLabel = `от ${minimumServicePrice.toLocaleString('ru-RU')} ₽`
 const SEO = {
-	title: 'Лечение хвойных растений и деревьев: Обработка от Болезней - Цена от 10 000 руб.',
+	title: `Лечение хвойных деревьев в Москве и области ${minimumPriceLabel}`,
 	description:
-		'Комплексное лечение хвойных деревьев и кустарников: от диагностики до профилактики. Работаем с гарантией качества в Москве и области.'
+		'Диагностика болезней хвойных растений и обработка от вредителей в Москве и области. Работаем по договору с гарантиями.'
 }
 // - Page Header
 const header = {
 	title: 'Лечение <strong>хвойных</strong> деревьев и кустарников',
-	text: 'Ваша хвоя теряет насыщенный цвет, а любимые деревья начинают болеть? Не стоит ждать, пока проблема станет неразрешимой. Мы предлагаем профессиональные услуги по лечению хвойных растений в Москве и области.'
+	text: 'Лечим хвойные деревья и кустарники в Москве и области. Если хвоя желтеет или осыпается, выясняем причину при осмотре и подбираем обработку. Выезд бригады — от 10 000 ₽.'
 }
 
 const catCards = {
@@ -54,7 +56,7 @@ const steps: steps[] = [
 	},
 	{
 		title: 'План лечения',
-		text: 'Разрабатываем индивидуальную программу обработки – выбор препаратов, методов лечения и графика работ.'
+		text: 'Составляем график работ с учётом состояния хвои и причины ослабления растения.'
 	},
 	{
 		title: 'Обработка и восстановление',
@@ -85,7 +87,7 @@ const images = [
 ]
 ---
 
-<Layout title={SEO.title} description={SEO.description}>
+<Layout title={SEO.title} description={SEO.description} minimumServicePrice={minimumServicePrice}>
 	<Hero title={header.title} text={header.text} heroImg={heroImg} />
 	<section
 		class="mt-42 mx-auto mb-6 max-w-[1200px] bg-neutral-100/80 p-6 2xl:my-24 2xl:bg-white dark:bg-neutral-900"
@@ -141,7 +143,7 @@ const images = [
 		<div slot="sidebar">
 			<h2 class="lg:text-2xl">Профессиональное лечение хвойных</h2>
 			<ul class="mt-6">
-				<li class="mt-2">Устраняем болезни и вредителей уже после первой обработки.</li>
+				<li class="mt-2">Подбираем лечение после диагностики. Количество обработок зависит от состояния растений и выявленной проблемы.</li>
 				<li class="mt-2">
 					Используем только сертифицированные препараты, безопасные для растений и окружающей среды.
 				</li>
@@ -150,11 +152,11 @@ const images = [
 
 			<p class="mt-4">
 				<i
-					>Не ждите, пока растения погибнут! Свяжитесь с нами для диагностики и лечения уже сегодня.</i
+					>Если заметили изменения хвои или повреждения ствола, оставьте заявку на консультацию.</i
 				>
 			</p>
 			<FeedbackFormButton
-				titleBtnz="Связаться"
+				titleBtnz="Оставить заявку"
 				idForm="2"
 				titleForm=`${SEO.title}. Блок: Профессиональное лечение хвойных`
 			/>
@@ -184,11 +186,10 @@ const images = [
 		<div slot="sidebar">
 			<h2 class="lg:text-2xl">Комплексное лечение хвойных растений</h2>
 			<p>
-				Запишитесь на лечение хвойных растений уже сегодня! Ваша хвоя снова станет зеленой и
-				здоровой.
+				Запишитесь на лечение хвойных растений уже сегодня!
 			</p>
 			<FeedbackFormButton
-				titleBtnz="Записаться"
+				titleBtnz="Оставить заявку"
 				idForm="3"
 				titleForm=`${SEO.title}. Блок: Комплексное лечение`
 			/>
@@ -214,8 +215,8 @@ const images = [
 	</SidebarContent>
 
 	<TextImage
-		title="Болезни и вредител"
-		text="<p>Какие болезни и вредители угрожают вашим хвойным растениям?</p><p>Хвойные деревья кажутся стойкими, но они подвержены множеству опасных болезней и атак вредителей. Узнайте, с чем мы помогаем бороться.</p><h3 class='lg:text-2xl'>Болезни хвойных:</h3><p>- Ржавчина хвои: рыжие или коричневые пятна на хвоинках.</p><p>- Корневая гниль: увядание, потеря хвои, ослабление корневой системы.</p><p>- Хлороз: пожелтение хвои из-за нехватки питательных веществ.</p><h3 class='lg:text-2xl'>Вредители хвойных:</h3><p>- Короед: повреждает ствол и ветви, приводит к гибели дерева.</p><p>- Паутинный клещ: вызывает обесцвечивание хвои.</p><p>- Тля и щитовка: высасывают соки, ослабляя растения.</p><p>Наши методы борьбы с болезнями и вредителями хвойных деревьев основаны на профессиональных и безопасных решениях. Для укрепления ослабленных растений мы применяем инъекции, которые доставляют питательные вещества и лечебные препараты прямо в сосудистую систему дерева. Опрыскивание сертифицированными средствами эффективно устраняет вредителей и предотвращает их повторное появление. Дополнительно мы проводим укрепляющую обработку, которая повышает иммунитет хвойных, делая их более устойчивыми к заболеваниям и неблагоприятным условиям.</p>"
+		title="Болезни и вредители"
+		text="<p>При осмотре учитываем состояние хвои, ствола и корней. Похожие изменения хвои могут иметь разные причины.</p><h3 class='lg:text-2xl'>Болезни хвойных растений и их признаки</h3><ul><li>Ржавчина хвои: рыжие или коричневые пятна на хвоинках.</li><li>Корневая гниль: увядание, потеря хвои, ослабление корневой системы.</li><li>Хлороз: пожелтение хвои из-за нехватки питательных веществ.</li></ul><h3 class='lg:text-2xl'>Вредители хвойных:</h3><ul><li>Короед: повреждает ствол и ветви, приводит к гибели дерева.</li><li>Паутинный клещ: вызывает обесцвечивание хвои.</li><li>Тля и щитовка: высасывают соки, ослабляя растения.</li></ul><p>Наши методы борьбы с болезнями и вредителями хвойных деревьев основаны на профессиональных и безопасных решениях. Для укрепления ослабленных растений мы применяем инъекции, которые доставляют питательные вещества и лечебные препараты прямо в сосудистую систему дерева. Если осмотр выявит вредителей, можем включить в план опрыскивание сертифицированными средствами. Дополнительно мы проводим укрепляющую обработку, которая повышает иммунитет хвойных, делая их более устойчивыми к заболеваниям и неблагоприятным условиям.</p>"
 		image={faqImage1}
 		mobileImage={faqImage1}
 		imagePosition="left"
@@ -224,10 +225,9 @@ const images = [
 	/>
 	<SidebarContent>
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Как мы возвращаем здоровье хвойным растениям: шаг за шагом</h2>
+			<h2 class="lg:text-2xl">Как проходит лечение хвойных</h2>
 			<p>
-				Мы разработали четкий и проверенный алгоритм лечения хвойных деревьев и кустарников, чтобы
-				гарантировать их восстановление и защиту.
+				Сначала осматриваем растения. По результатам диагностики подбираем методы лечения и график работ. Количество обработок зависит от состояния растений и выявленной проблемы.
 			</p>
 			<p class="mt-4">
 				<i
@@ -297,7 +297,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены на лечение хвойных деревьев и кустарников</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -307,7 +308,7 @@ const images = [
 							<th
 								scope="col"
 								class="h-12 border-l bg-slate-100 stroke-slate-700 px-6 text-sm font-medium text-slate-700 first:border-l-0"
-								>ед.</th
+								>Единица расчёта</th
 							>
 							<th
 								scope="col"
@@ -315,11 +316,13 @@ const images = [
 								>Цена, ₽</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
 								>Комплексное лечение хвойных. Оперативное опрыскивание 10-20 зараженных деревьев и
-								кустарников</td
+								кустарников</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -327,14 +330,13 @@ const images = [
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>10 000</td
+								>{minimumPriceLabel}</td
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Профилактика и лечение. В результате гарантированное здоровье и рост всех деревьев
-								и кустарников</td
+								>Профилактика и лечение деревьев и кустарников</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -342,14 +344,14 @@ const images = [
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>10000</td
+								>{minimumPriceLabel}</td
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
 								>Защита и стимуляция роста. Комплексное решение для лечения, профилактики и
-								стимуляции роста хвойных деревьев и кустов.</td
+								стимуляции роста хвойных деревьев и кустов.</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -357,7 +359,7 @@ const images = [
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>15 000</td
+								>от 15 000 ₽</td
 							>
 						</tr>
 					</tbody>
@@ -389,7 +391,7 @@ const images = [
 	</div>
 	<Certificates />
 	<FAQ
-		title="ЧаВо"
+		title="Часто задаваемые вопросы"
 		text="Ответы на популярные вопросы о лечении хвойных деревьев. Если у вас останутся вопросы, оставьте заявку на консультацию 👇."
 		data={faqIntegrations}
 	/>

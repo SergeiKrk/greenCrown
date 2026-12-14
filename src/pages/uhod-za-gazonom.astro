@@ -33,14 +33,14 @@ import Steps from '../components/ui/Steps.astro'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Стрижка, покос и уход за газоном в Москве – Цены на услуги от 10 ₽/м²',
+	title: 'Уход за газоном в Москве и области — стрижка и покос травы',
 	description:
 		'Комплексный уход за газоном: профессиональный покос, аэрация, подкормка, скарификация, вычесывание, восстановление после зимы'
 }
 // - Page Header
 const header = {
 	title: 'Профессиональный уход за <strong>газоном</strong>',
-	text: 'Комплексный уход за газоном. Косим, вычесываем, восстанавливаем, ухаживаем за газоном весной, летом и осенью'
+	text: 'Стрижём и вычёсываем газон, косим траву на заросших участках и восстанавливаем повреждённые места. Состав работ зависит от состояния газона.'
 }
 type steps = {
 	title: string
@@ -48,12 +48,12 @@ type steps = {
 }
 const steps: steps[] = [
 	{
-		title: 'Уход за газоном после зимы: аэрация, удобрения',
-		text: 'После зимы газон требует восстановления. Аэрация разрыхляет почву, улучшая доступ воздуха и воды к корням. Весенние удобрения восполняют питательные вещества и ускоряют рост травы.'
+		title: 'Весеннее восстановление газона',
+		text: 'Весной оцениваем состояние газона. Если почва уплотнилась, может понадобиться аэрация. При необходимости вычёсываем сухую траву и мох, подбираем подкормку и режим полива.'
 	},
 	{
-		title: 'Весенний уход за газоном: скарификация, подкормка, полив',
-		text: 'Весной газон требует восстановления после зимы. Скарификация удаляет мох и отмершую траву, улучшая воздухообмен и впитывание влаги. Затем проводится подкормка удобрениями с азотом, фосфором и калием для стимуляции роста и укрепления корней. Полив должен быть регулярным, но без переувлажнения, чтобы обеспечить равномерный рост травы.'
+		title: 'Как вычёсываем газон',
+		text: 'При скарификации убираем из газона мох и слой отмершей травы. Это помогает воде и воздуху проникать к почве.'
 	},
 	{
 		title: 'Летний уход: стрижка, борьба с болезнями, мульчирование',
@@ -134,14 +134,14 @@ const images = [
 	</section>
 	<SidebarContent classes="bg-neutral-50 dark:bg-neutral-900">
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Стрижка и покос газона</h2>
+			<h2 class="lg:text-2xl">Стрижка газона и покос травы</h2>
 			<p class="mt-6">
 				<i>Создадим здоровое зеленое покрытие вашего участка даже в тени хвойных деревьев!</i>
 			</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать"
 				idForm="2"
-				titleForm=`${SEO.title}. Блок: Стрижка и покос газона`
+				titleForm=`${SEO.title}. Блок: Стрижка газона и покос травы`
 			/>
 		</div>
 		<div class="basic-text">
@@ -293,8 +293,8 @@ const images = [
 	<!-- Features -->
 	<SidebarContent>
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Уход за газоном по доступной цене за м²</h2>
-			<p>Оставьте заявку и получите расчет!</p>
+			<h2 class="lg:text-2xl">Стоимость ухода за газоном</h2>
+			<p>Прочёсывание граблями — от 10 ₽/м², стрижка косилкой — от 40 ₽/м², покос триммером — от 60 ₽/м². Минимальный заказ — 15 000 ₽.</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать консультацию"
 				idForm="8"
@@ -307,7 +307,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Уход за газоном в Москве и области — стрижка и покос травы</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -320,10 +321,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Стрижка травы колесной газонокосилкой</td
+								>Стрижка травы колесной газонокосилкой</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -331,9 +334,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Рулонный газон</td
+								>Рулонный газон</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -341,9 +344,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Укладка рулонного газона</td
+								>Укладка рулонного газона</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -351,9 +354,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Посевной газон под ключ</td
+								>Посевной газон под ключ</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -361,9 +364,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Прочесывание граблями</td
+								>Прочесывание граблями</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -371,9 +374,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Покос травы/сухостоя триммером</td
+								>Покос травы/сухостоя триммером</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -381,9 +384,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Вывоз контейнера от 10 м²</td
+								>Вывоз контейнера объёмом от 10 м³</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -391,10 +394,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								colspan="2"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Минимальная стоимость заказа 15 000 рублей</td
+								>Минимальная стоимость заказа 15 000 рублей</th
 							>
 						</tr>
 					</tbody>
@@ -425,8 +428,8 @@ const images = [
 		<ImageGallery images={images} />
 	</div>
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме ухода за газоном. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме ухода за газоном. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="уходу за газоном" titleForm={SEO.title} />

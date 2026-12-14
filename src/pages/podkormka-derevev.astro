@@ -26,14 +26,14 @@ import { Image } from 'astro:assets'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Подкормка деревьев и кустарников | Профессиональный уход и защита в Москве и МО',
+	title: 'Подкормка деревьев и кустарников в Москве и области',
 	description:
 		'Наши эксперты помогут правильно подкормить и защитить ваши деревья и кустарники весной. Мы используем эффективные удобрения и методы защиты, чтобы обеспечить здоровье растений и высокий урожай. Обработаем яблони, груши, вишни и другие деревья с учетом всех сезонных особенностей. Закажите услугу уже сегодня!'
 }
 // - Page Header
 const header = {
-	title: '<strong>Подкормка</strong> и защита деревьев',
-	text: 'Услуги корневой и внекорневой подкормки деревьев для активного роста, цветения и плодоношения'
+	title: '<strong>Подкормка</strong> деревьев и кустарников',
+	text: 'Подбираем удобрения с учётом вида растения, его состояния и сезона. Проводим корневую и внекорневую подкормку.'
 }
 
 const catCards = {
@@ -153,18 +153,14 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h3 class="lg:text-2xl">Чем удобрять деревья весной?</h3>
+			<h3 class="lg:text-2xl">Как подбираем весеннюю подкормку</h3>
 			<p>
 				До формирования первых листьев они, прежде всего, нуждаются в азоте. И поэтому подкормка
 				плодовых деревьев до цветения должна осуществляться за счет использования удобрений с
 				калием, фосфором и микроэлементами.
 			</p>
 			<p>
-				Удобрения весной для плодовых деревьев и кустов также должны использоваться для опрыскивания
-				листьев – это позволит полезным микроэлементам действовать в два раза быстрее. Однако важно
-				следить за концентрацией активных компонентов, снижая ее примерно вдвое. В противном случае
-				подкормка плодовых деревьев ранней весной обернется серьезными ожогами листьев.
-			</p>
+				Способ внесения и концентрацию подбираем с учётом состояния растения и инструкции к выбранному удобрению.</p>
 			<p>
 				Подкормка яблонь весной минеральными удобрениями также необходима потому, что многие
 				питательные вещества вымывают из почвы талый снег и дожди.
@@ -181,7 +177,7 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h3 class="lg:text-2xl">Чем подкормить плодово-ягодные деревья и кустарники весной?</h3>
+			<h3 class="lg:text-2xl">Удобрение деревьев и кустарников весной</h3>
 			<p>
 				Для того чтобы сделать правильный выбор, следует учитывать время ее осуществления. До
 				цветения подкормка косточковых деревьев весной до того, как растение зацвело, нужно калием и
@@ -250,9 +246,7 @@ const images = [
 		<div slot="sidebar">
 			<h2 class="lg:text-2xl">Защита деревьев от неблагоприятных условий</h2>
 			<p>
-				<a href="/obrabotka-dereva-ot-vreditelej">Защита деревьев от вредителей и болезней</a> осуществляется
-				несколькими способами, в том числе посредством правильно подобранных удобрений
-			</p>
+				Если заметили признаки болезни или вредителей, обсудите отдельную услугу: <a href="/obrabotka-dereva-ot-vreditelej">Защита деревьев от вредителей и болезней</a>.</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать услугу"
 				idForm="5"
@@ -260,18 +254,7 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h3 class="lg:text-2xl">Подкормка для укрепления иммунитета деревьев</h3>
-			<p>
-				Таким образом, подкормка для укрепления иммунитета деревьев делится как минимум на две
-				категории – контактные и системные. Контактные удобрения носятся непосредственно на
-				поврежденный участок, по возможности точечно. Системными же обрабатывают почву прежде чем
-				посадить в него растение. Они имеют выраженный накопительный эффект.
-			</p>
-			<p>
-				Чем удобрять растения для защиты от грибков? Наиболее эффекивными и безопасными являются
-				универсальные биокомплексы и фунгициды: бордокская жидкость, калий марганцовокислый,
-				АБИГА-ПИК.
-			</p>
+			<h3 class="lg:text-2xl">Подкормка и состояние растений</h3><p>Подкормка помогает восполнить потребность в питании. При признаках поражения сначала выясняем причину, чтобы понять, нужна ли защитная обработка.</p>
 		</div>
 	</SidebarContent>
 	<SidebarContent>
@@ -306,7 +289,7 @@ const images = [
 	</SidebarContent>
 	<SidebarContent classes="bg-neutral-50 dark:bg-neutral-900">
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Цены на услуги</h2>
+			<h2 class="lg:text-2xl">Цены на подкормку деревьев</h2>
 			<p>
 				Узнайте стоимость услуг по подкормке деревьев и кустарников: цена зависит от объема работ.
 			</p>
@@ -322,11 +305,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<table
-						class="w-full border-separate rounded border border-slate-200 text-left"
-						cellspacing="0"
-					>
-						<tbody>
+						<caption class="sr-only">Цены — Подкормка деревьев и кустарников в Москве и области</caption>
+					<thead>
 							<tr>
 								<th
 									scope="col"
@@ -344,10 +324,12 @@ const images = [
 									>Цена, ₽</th
 								>
 							</tr>
+					</thead>
+					<tbody>
 							<tr class="transition-colors duration-300 hover:bg-slate-50">
-								<td
+								<th scope="row"
 									class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-									>Стволовые инъекции инсектицида/фунгицида</td
+									>Стволовые инъекции инсектицида/фунгицида</th
 								>
 								<td
 									class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -359,9 +341,9 @@ const images = [
 								>
 							</tr>
 							<tr class="transition-colors duration-300 hover:bg-slate-50">
-								<td
+								<th scope="row"
 									class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-									>Обработка крон деревьев</td
+									>Обработка крон деревьев</th
 								>
 								<td
 									class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -373,9 +355,9 @@ const images = [
 								>
 							</tr>
 							<tr class="transition-colors duration-300 hover:bg-slate-50">
-								<td
+								<th scope="row"
 									class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-									>Корневая стимуляция</td
+									>Корневая стимуляция</th
 								>
 								<td
 									class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -386,10 +368,10 @@ const images = [
 									>от 4600</td
 								>
 							</tr>
-							<tr class="transition-colors duration-300 hover:bg-slate-50"></tr>
-							<td
+							<tr class="transition-colors duration-300 hover:bg-slate-50">
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Комплексная обработка: корневая стимуляция, обработка кроны и стволовые инъекции</td
+								>Комплексная обработка: корневая стимуляция, обработка кроны и стволовые инъекции</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -399,8 +381,8 @@ const images = [
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
 								>от 7900</td
 							>
+							</tr>
 						</tbody>
-					</table>
 				</table>
 			</div>
 		</div>
@@ -428,7 +410,7 @@ const images = [
 		<ImageGallery images={images} />
 	</div>
 	<FAQ
-		title="ЧаВо"
+		title="Часто задаваемые вопросы"
 		text="Ответы на популярные вопросы о подкормке растений. Если у вас останутся вопросы, оставьте заявку на консультацию 👇."
 		data={faqIntegrations}
 	/>

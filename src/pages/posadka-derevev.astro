@@ -33,14 +33,14 @@ import Steps from '../components/ui/Steps.astro'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Посадка деревьев и кустарников на участке – Цены на услуги от 1120 ₽ за дерево',
+	title: 'Посадка деревьев и кустарников в Москве и области',
 	description:
 		'Закажите посадку деревьев и кустарников у профессионалов. Профессиональный подход и качественное исполнение. Сделайте ваш участок зеленым и уютным!'
 }
 // - Page Header
 const header = {
-	title: '<strong>Посадка деревьев</strong> на участке',
-	text: 'Посадка деревьев и кустарников на участке: быстрые решения для вашего сада'
+	title: '<strong>Посадка деревьев</strong> и кустарников',
+	text: 'Высаживаем деревья и кустарники на участке. Помогаем выбрать растения, готовим место для посадки и объясняем, как ухаживать за ними после высадки.'
 }
 type steps = {
 	title: string
@@ -53,15 +53,15 @@ const steps: steps[] = [
 	},
 	{
 		title: 'Подготовка участка к посадке',
-		text: 'Мы очищаем землю от старых растений и сорняков, проверяем и при необходимости улучшаем качество почвы. Также мы позаботимся о создании правильной дренажной системы, чтобы обеспечить здоровое развитие корней и избежать проблем с избыточной влагой.'
+		text: 'Готовим место для посадки: убираем старые растения и сорняки, проверяем состояние почвы. Если нужно улучшить грунт или устроить дренаж, обсуждаем эти работы заранее.'
 	},
 	{
-		title: 'Посадка деревьев и кустарников',
+		title: 'Посадка деревьев на участке',
 		text: 'Наши специалисты аккуратно и точно выполнят посадку деревьев и кустарников. Мы следим за каждым этапом, чтобы растения были посажены на оптимальной глубине, а корни получили достаточное пространство для роста. Мы соблюдаем все рекомендации по агротехнике, чтобы ваши растения быстро прижились и начали развиваться.'
 	},
 	{
 		title: 'Уход после посадки',
-		text: 'После посадки деревья и кустарники требуют дополнительного внимания. Мы обеспечиваем регулярный уход: полив, подкормку, а также обрезку в зависимости от потребностей растений. Наши специалисты всегда на связи, чтобы ответить на любые вопросы и помочь в уходе за садом.'
+		text: 'После посадки объясняем, как поливать растения и когда может понадобиться подкормка или обрезка. Если нужен регулярный уход, уточним его состав при согласовании заказа.'
 	}
 ]
 const endstep = {
@@ -238,8 +238,8 @@ const images = [
 	<!-- Features -->
 	<SidebarContent classes="bg-neutral-50 dark:bg-neutral-900">
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Цены на посадку деревьев</h2>
-			<p>Оставьте заявку и получите расчет!</p>
+			<h2 class="lg:text-2xl">Стоимость посадки деревьев и кустарников</h2>
+			<p>В прайсе посадка кедровой сосны указана от 1 120 ₽. Минимальный заказ — 15 000 ₽.</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать консультацию"
 				idForm="5"
@@ -252,7 +252,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Посадка деревьев и кустарников в Москве и области</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -265,10 +266,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Сосна кедровая</td
+								>Сосна кедровая</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -276,9 +279,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Туя западная Брабант</td
+								>Туя западная Брабант</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -286,9 +289,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Туя западная Смарагд</td
+								>Туя западная Смарагд</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -296,9 +299,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Сосна горная</td
+								>Сосна горная</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -306,9 +309,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Ель обыкновенная (сибирская)</td
+								>Ель обыкновенная (сибирская)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -316,9 +319,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Ель сербская</td
+								>Ель сербская</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -326,9 +329,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Пихта одноцветная</td
+								>Пихта одноцветная</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -336,9 +339,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Пихта корейская</td
+								>Пихта корейская</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -346,9 +349,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Ель колючая Хупси</td
+								>Ель колючая Хупси</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -356,10 +359,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								colspan="2"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Минимальная стоимость заказа 15 000 рублей</td
+								>Минимальная стоимость заказа 15 000 рублей</th
 							>
 						</tr>
 					</tbody>
@@ -390,8 +393,8 @@ const images = [
 		<ImageGallery images={images} />
 	</div>
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме посадки деревьев на участке. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме посадки деревьев на участке. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="посадке деревьев и кустарников" titleForm={SEO.title} />

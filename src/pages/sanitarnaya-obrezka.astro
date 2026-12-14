@@ -35,12 +35,12 @@ import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 const SEO = {
 	title: 'Санитарная обрезка деревьев и кустарников – Цены на услуги от 2500 руб.',
 	description:
-		'Удаляем сухие, больные и опасные ветви. Санитарная обрезка по правилам и нормам. Бережный уход за вашими деревьями.'
+		'Удаляем сухие, больные и опасные ветви. Санитарная обрезка деревьев и кустарников и нормам. Бережный уход за вашими деревьями.'
 }
 // - Page Header
 const header = {
 	title: '<strong>Санитарная</strong> обрезка деревьев и кустарников',
-	text: 'Бережно ухаживаем за деревьями. Удаляем сухие, больные, поврежденные и опасные ветви. Соблюдаем все правила и нормы.'
+	text: 'Осматриваем крону и определяем, какие ветви нужно удалить. Обрезаем сухие, больные, повреждённые и опасные ветви деревьев и кустарников.'
 }
 type steps = {
 	title: string
@@ -53,12 +53,12 @@ const steps: steps[] = [
 	},
 	{
 		title: 'Санитарная обрезка',
-		text: 'Затем аккуратно обрезаем сухие, больные и сломанные части. Используем профессиональные инструменты. Работаем так, чтобы не повредить здоровую древесину.'
+		text: 'Удаляем выбранные сухие, больные и сломанные ветки. При обрезке бережём здоровую древесину.'
 	}
 ]
 const endstep = {
 	title: 'Обработка и уборка',
-	text: 'После обрезки убираем ветки и мусор. При необходимости обрабатываем срезы. Дерево становится крепче и безопаснее.'
+	text: 'После обрезки убираем ветки и мусор. При необходимости обрабатываем срезы.'
 }
 
 const images = [
@@ -130,14 +130,14 @@ const images = [
 	</section>
 	<SidebarContent classes="bg-neutral-50 dark:bg-neutral-900">
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Санитарная обрезка по правилам</h2>
+			<h2 class="lg:text-2xl">Санитарная обрезка деревьев и кустарников</h2>
 			<p class="mt-6">
 				<i>Оставьте заявку – поможем вашим деревьям!</i>
 			</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать"
 				idForm="2"
-				titleForm=`${SEO.title}. Блок: Санитарная обрезка по правилам`
+				titleForm=`${SEO.title}. Блок: Санитарная обрезка деревьев и кустарников`
 			/>
 		</div>
 		<div class="basic-text">
@@ -172,7 +172,7 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h3 class="lg:text-2xl">Когда и почему она нужна?</h3>
+			<h3 class="lg:text-2xl">Когда нужна санитарная обрезка</h3>
 			<p>Санитарная обрезка обязательна, если:</p>
 			<ul>
 				<li>Дерево заболело или начало гнить</li>
@@ -222,14 +222,14 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h3 class="lg:text-2xl">Как мы работаем - шаг за шагом</h3>
+			<h3 class="lg:text-2xl">Как проходит удаление сухих веток</h3>
 			<Steps steps={steps} endstep={endstep} />
 		</div>
 	</SidebarContent>
 	<!-- Features -->
 	<SidebarContent classes="bg-neutral-50 dark:bg-neutral-900">
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Санитарная обрезка по доступной цене</h2>
+			<h2 class="lg:text-2xl">Стоимость санитарной обрезки</h2>
 			<p>Оставьте заявку и получите расчет!</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать консультацию"
@@ -243,7 +243,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Санитарная обрезка деревьев и кустарников – Цены на услуги от 2500 руб.</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -256,10 +257,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Лиственные, одноствольные деревья (за 1 шт.)</td
+								>Лиственные, одноствольные деревья (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -267,9 +270,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Обрезка хвойных деревьев — ели и сосны (за 1 шт.)</td
+								>Обрезка хвойных деревьев — ели и сосны (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -277,9 +280,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Многоствольные, деревья с раскидистой кроной, дубы (за 1 шт.)</td
+								>Многоствольные, деревья с раскидистой кроной, дубы (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -287,9 +290,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Удаление сухостойных и аварийных вершин (макушек) деревьев (за 1 шт.)</td
+								>Удаление сухостойных и аварийных вершин (макушек) деревьев (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -297,9 +300,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Обрезка плодовых деревьев(за 1 шт.)</td
+								>Обрезка плодовых деревьев(за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -307,10 +310,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								colspan="2"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Минимальная стоимость заказа 8 000 рублей</td
+								>Минимальная стоимость заказа 8 000 рублей</th
 							>
 						</tr>
 					</tbody>
@@ -341,8 +344,8 @@ const images = [
 		<ImageGallery images={images} />
 	</div>
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме санитарной обрезки. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме санитарной обрезки. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="санитарной обрезке деревьев и кустарников" titleForm={SEO.title} />

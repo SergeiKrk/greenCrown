@@ -16,19 +16,21 @@ import Card from './BasicCard.astro'
 // Props
 type Props = {
 	title?: string
+	heading?: 'h3' | 'h4'
 	subtitle?: string
+	heading?: 'h3' | 'h4'
 	image?: any
 	link?: string
 	transition?: string
 }
-const { title, subtitle, image, link } = Astro.props
+const { title, heading = 'h3', subtitle, image, link } = Astro.props
 ---
 
 <Card
 	title={title}
 	subtitle={subtitle}
 	titleSize="xl"
-	heading="h3"
+	heading={heading}
 	link={link}
 	image={image}
 	type="image-bottom"

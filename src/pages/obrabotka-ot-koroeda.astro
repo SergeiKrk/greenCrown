@@ -32,14 +32,14 @@ import Certificates from '../components/blocks/Certificates.astro'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Обработка от короеда – профессиональное уничтожение жука короеда на участке',
+	title: 'Обработка деревьев от короеда в Москве и области',
 	description:
 		'Борьба с короедом: инъекции, обработка коры, химические препараты. Эффективное уничтожение жука короеда. Цены на обработку. Сохраним ваши деревья!'
 }
 // - Page Header
 const header = {
 	title: 'Обработка деревьев от <strong>короеда</strong>',
-	text: 'Мы знаем, как бороться с жуком короедом. Эффективные препараты, защита деревьев на весь сезон.'
+	text: 'Осматриваем хвойные и плодовые деревья на признаки короеда. По результатам осмотра подбираем способ обработки.'
 }
 const images = [
 	{
@@ -167,7 +167,7 @@ const images = [
 	</SidebarContent>
 	<TextImage
 		title="Методы борьбы с короедом"
-		text='<p class="mt-2">Короед – серьезная угроза для деревьев. Чтобы избавиться от вредителя, важно выбрать правильный метод. Мы применяем современные технологии, которые гарантируют результат.</p><h3 class="lg:text-2xl"><a href="/inekcii-derevyam">Инъекции в ствол</a></h3><p class="mt-2">Этот метод позволяет доставить препарат прямо в древесину. Инъекции уничтожают короеда изнутри и предотвращают повторное заражение. Это безопасно для дерева и окружающей среды.</p><h3 class="lg:text-2xl">Химическая обработка</h3><p class="mt-2">Препараты наносятся на поверхность коры. Они создают защитный барьер, который убивает короеда и его личинок. Метод подходит для хвойных и лиственных деревьев.</p><h3 class="lg:text-2xl">Механическая очистка</h3><p class="mt-2">Мы удаляем пораженные участки коры вручную. Этот способ позволяет быстро остановить распространение вредителя.</p><p class="mt-2">Правильно выбранный метод – залог спасения ваших деревьев. Мы подбираем решение индивидуально для каждого случая.</p>'
+		text='<p class="mt-2">Короед – серьезная угроза для деревьев. Чтобы избавиться от вредителя, важно выбрать правильный метод. Способ обработки зависит от состояния дерева и степени поражения.</p><h3 class="lg:text-2xl"><a href="/inekcii-derevyam">Инъекции в ствол</a></h3><p class="mt-2">Этот метод позволяет доставить препарат прямо в древесину. Подходят ли инъекции, определяем после осмотра дерева.</p><h3 class="lg:text-2xl">Химическая обработка</h3><p class="mt-2">Препараты наносятся на поверхность коры. Они создают защитный барьер, который убивает короеда и его личинок. Метод подходит для хвойных и лиственных деревьев.</p><h3 class="lg:text-2xl">Механическая очистка</h3><p class="mt-2">Мы удаляем пораженные участки коры вручную. Необходимость очистки определяем по состоянию коры.</p><p class="mt-2">Правильно выбранный метод – залог спасения ваших деревьев. Мы подбираем решение индивидуально для каждого случая.</p>'
 		image={obrabotkaNasekImg}
 		mobileImage={obrabotkaNasekImg}
 		imagePosition="left"
@@ -212,7 +212,7 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h3 class="lg:text-2xl">Как предотвратить заражение короедом</h3>
+			<h3 class="lg:text-2xl">Защита хвойных от короеда</h3>
 			<ol>
 				<li>
 					Регулярно осматривайте деревья. При первых признаках – мелких отверстиях на коре или
@@ -246,7 +246,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Обработка деревьев от короеда в Москве и области</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -264,11 +265,13 @@ const images = [
 								>Цена, ₽</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
 								>Комплексное лечение деревьев. Оперативное опрыскивание 10-20 зараженных деревьев и
-								кустарников</td
+								кустарников</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -280,10 +283,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Профилактика и лечение. В результате гарантированное здоровье и рост всех деревьев
-								и кустарников</td
+								>Профилактика и лечение. Обработка деревьев
+								и кустарников</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -295,10 +298,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
 								>Защита и стимуляция роста. Комплексное решение для лечения, профилактики и
-								стимуляции роста деревьев и кустов.</td
+								стимуляции роста деревьев и кустов.</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -338,8 +341,8 @@ const images = [
 	</div>
 	<Certificates />
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме лечения деревьев от короеда. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме лечения деревьев от короеда. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="обработке от короеда" titleForm={SEO.title} />

@@ -40,7 +40,7 @@ const SEO = {
 // - Page Header
 const header = {
 	title: '<strong>Аэрация</strong> почвы',
-	text: 'Поможем корням газона, деревьев и кустарников получать больше кислорода и влаги'
+	text: 'Оцениваем плотность почвы и подбираем способ аэрации. Делаем проколы в грунте, чтобы воздух и вода лучше доходили до корней.'
 }
 type steps = {
 	title: string
@@ -52,12 +52,12 @@ const steps: steps[] = [
 		text: 'Очищаем поверхность земли от мусора, сухих листьев и травы.'
 	},
 	{
-		title: 'Анализ плотности почвы',
-		text: 'Оцениваем состояние почвы. Если она слишком плотная, используем глубокую обработку.'
+		title: 'Осмотр участка перед аэрацией',
+		text: 'Перед аэрацией участка оцениваем, где почва уплотнилась. Глубину обработки выбираем по её состоянию.'
 	},
 	{
 		title: 'Выбор инструмента',
-		text: 'Подбираем нужнывй инструмент: садовые вилы для небольших участков, аэратор для газонов, мотоблок для больших территорий.'
+		text: 'Подбираем инструмент: садовые вилы для небольших участков, аэратор для газонов, мотоблок для больших территорий.'
 	},
 	{
 		title: 'Аэрация',
@@ -66,7 +66,7 @@ const steps: steps[] = [
 ]
 const endstep = {
 	title: 'Полив и внесение удобрений',
-	text: 'Поливаем участок и вносим удобрения, чтобы ускорить восстановление и повысить плодородие.'
+	text: 'Полив после работ согласуем заранее. Внесение удобрений рассчитывается отдельно, стоимость самой подкормки включает удобрения.'
 }
 
 const images = [
@@ -216,10 +216,12 @@ const images = [
 		title="Методы аэрации почвы"
 		text=`
 		<p class="mt-2">Выбор метода зависит от типа почвы и целей.</p>
-		<p class="mt-2">1. Рыхление – традиционный метод с использованием лопаты, вил или специальных рыхлителей.</p>
-		<p class="mt-2">2. Механическая аэрация – применение аэраторов (садовых вил, шипованных катков, специальных машин) для создания отверстий в почве.</p>
-		<p class="mt-2">3. Пескование – внесение песка для улучшения дренажа и предотвращения уплотнения.</p>
-		<p class="mt-2">4. Природные процессы – деятельность дождевых червей и почвенных микроорганизмов, которые способствуют разрыхлению грунта.</p>
+		<ul class="mt-2">
+			<li>Рыхление – традиционный метод с использованием лопаты, вил или специальных рыхлителей.</li>
+			<li>Механическая аэрация – применение аэраторов (садовых вил, шипованных катков, специальных машин) для создания отверстий в почве.</li>
+			<li>Пескование – внесение песка для улучшения дренажа и предотвращения уплотнения.</li>
+			<li>Природные процессы – деятельность дождевых червей и почвенных микроорганизмов, которые способствуют разрыхлению грунта.</li>
+		</ul>
 		`
 		image={obrabotkaNasekImg}
 		mobileImage={obrabotkaNasekImg}
@@ -274,8 +276,8 @@ const images = [
 	<!-- Features -->
 	<SidebarContent>
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Аэрация газона по доступной цене за м²</h2>
-			<p>Оставьте заявку и получите расчет!</p>
+			<h2 class="lg:text-2xl">Стоимость аэрации почвы и газона</h2>
+			<p>Механизированная аэрация газона включает вертикуляцию и щелевание — от 1 500 ₽ за сотку. Уборка и вывоз травы, прикатывание при необходимости, внесение удобрений и транспортные расходы рассчитываются отдельно по прайсу. Удобрения входят в стоимость их внесения. Минимальный заказ — 25 000 ₽.</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать консультацию"
 				idForm="6"
@@ -288,7 +290,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Аэрация почвы и газона – Цена от 1500 руб. за сотку</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -301,10 +304,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Аэрация газона механизированным способом (вертикуляция + щелевание)</td
+								>Аэрация газона механизированным способом (вертикуляция + щелевание)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -312,9 +317,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Уборка травы после аэрации граблями в мешки для мусора</td
+								>Уборка травы после аэрации граблями в мешки для мусора</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -322,9 +327,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Вывоз скошенной травы в мешках для мусора</td
+								>Вывоз скошенной травы в мешках для мусора</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -332,9 +337,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Уплотнение водоналивным катком (по необходимости)</td
+								>Уплотнение водоналивным катком (по необходимости)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -342,9 +347,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Внесение удобрений после аэрации (удобрения входят в стоимость)</td
+								>Внесение удобрений после аэрации (удобрения входят в стоимость)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -352,9 +357,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Транспортные расходы</td
+								>Транспортные расходы</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -362,10 +367,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								colspan="2"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Минимальная сумма заказа — 25 000 ₽</td
+								>Минимальная сумма заказа — 25 000 ₽</th
 							>
 						</tr>
 					</tbody>
@@ -396,8 +401,8 @@ const images = [
 		<ImageGallery images={images} />
 	</div>
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме аэрации почвы и газона. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме аэрации почвы и газона. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="аэрации" titleForm={SEO.title} />

@@ -32,14 +32,14 @@ import { Image } from 'astro:assets'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Формовочная обрезка деревьев и кустарников – Цены на услуги от 300 руб. за пог.м.',
+	title: 'Формовочная обрезка деревьев и кустарников',
 	description:
-		'Закажите формовочную обрезку деревьев и кустарников у экспертов. Придание формы и улучшение здоровья растений – мы сделаем это для вас!'
+		'Формируем кроны деревьев, стрижём кустарники и живые изгороди. Согласуем форму перед обрезкой. На странице указаны цены по видам работ.'
 }
 // - Page Header
 const header = {
 	title: '<strong>Формовочная</strong> обрезка деревьев и кустарников',
-	text: 'Доверьте формовку деревьев профессионалам и создайте красивую композицию в вашем саду. Обрезка деревьев и кустарников с учетом всех норм и правил.'
+	text: 'Придаём форму кронам деревьев, кустарникам и живым изгородям. Перед обрезкой обсуждаем желаемую форму и оцениваем состояние растения.'
 }
 
 const images = [
@@ -204,7 +204,7 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text lg:ml-4">
-			<h2 class="lg:text-2xl">Формы и методы обрезки</h2>
+			<h2 class="lg:text-2xl">Формовочная обрезка деревьев, кустарников и изгородей</h2>
 			<p>
 				Форма кроны зависит от породы дерева. Некоторые виды легко поддаются стрижке, другие сложнее
 				формировать.
@@ -239,23 +239,16 @@ const images = [
 			Некоторые породы плохо переносят обрезку: береза, каштан, орех. Их стригут осторожно и не
 			слишком часто.
 		</p>
-		<h2 class="lg:text-2xl">Можно ли сделать формовочную обрезку самостоятельно?</h2>
-		<p>
-			Если нужна простая стрижка кустов – можно попробовать самому. Но для сложных форм лучше
-			обратиться к специалистам.
-		</p>
-		<p>
-			Профессионалы знают, как правильно обрезать каждое дерево. У них есть нужные инструменты и
-			опыт работы. Если сделать неправильный срез, растение может заболеть или потерять форму.
-		</p>
+		<h2 class="lg:text-2xl">Что обсудить перед формовкой</h2>
+		<p>Расскажите, какую форму хотите получить. Специалист оценит, подходит ли она растению с учётом породы и состояния кроны. Неправильный срез может повредить растение или нарушить форму.</p>
 		<p>
 			При работе с высокими деревьями требуется автовышка. Это делает процесс безопасным и быстрым.
 		</p>
 	</SidebarContent>
 	<SidebarContent>
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Формовочная обрезка по доступной цене</h2>
-			<p>Оставьте заявку и получите расчет!</p>
+			<h2 class="lg:text-2xl">Стоимость формовочной обрезки</h2>
+			<p>Стрижка живой изгороди стоит 300–500 ₽ за погонный метр. Тарифы на обрезку деревьев и отдельных кустарников указаны в таблице. Минимальный заказ — 8 000 ₽.</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать услугу"
 				idForm="5"
@@ -268,7 +261,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Формовочная обрезка деревьев и кустарников</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -281,10 +275,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Декоративная обрезка кустарников (за 1 шт.)</td
+								>Декоративная обрезка кустарников (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -292,9 +288,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Декоративная обрезка деревьев (за 1 шт.)</td
+								>Декоративная обрезка деревьев (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -302,9 +298,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Декоративная обрезка крупных деревьев (за 1 шт.)</td
+								>Декоративная обрезка крупных деревьев (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -312,9 +308,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Декоративная обрезка плодовых деревьев (за 1 шт.)</td
+								>Декоративная обрезка плодовых деревьев (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -322,9 +318,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Декоративная обрезка живой изгороди (за пог.м.)</td
+								>Декоративная обрезка живой изгороди (за пог.м.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -332,10 +328,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								colspan="2"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Минимальная стоимость заказа 8 000 рублей</td
+								>Минимальная стоимость заказа 8 000 рублей</th
 							>
 						</tr>
 					</tbody>
@@ -366,8 +362,8 @@ const images = [
 		<ImageGallery images={images} />
 	</div>
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме формовочной обрезки. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме формовочной обрезки. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="формовочной обрезке" titleForm={SEO.title} />

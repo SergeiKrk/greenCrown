@@ -35,12 +35,12 @@ import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 const SEO = {
 	title: 'Омолаживающая обрезка деревьев – Цены на услуги от 2 000 ₽',
 	description:
-		'Профессиональная обрезка старых деревьев для восстановления их силы и красоты. Мы поможем улучшить здоровье и повысить урожайность.'
+		'Омолаживающая обрезка старых деревьев и кустарников. Оцениваем состояние кроны и сохраняем побеги, которые помогут её обновить.'
 }
 // - Page Header
 const header = {
 	title: '<strong>Омолаживающая</strong> обрезка старых деревьев и кустарников',
-	text: 'Щадящая омолаживающая обрезка: сохраним здоровье растений на долгие годы'
+	text: 'Обновляем крону старых деревьев и кустарников. Перед обрезкой оцениваем, какие старые и загущающие ветви можно убрать и какие побеги стоит сохранить.'
 }
 type steps = {
 	title: string
@@ -150,7 +150,7 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h2 class="lg:text-2xl">Омолаживающая обрезка – здоровье, молодость, урожай</h2>
+			<h2 class="lg:text-2xl">Когда нужна омолаживающая обрезка</h2>
 			<p>
 				Деревья стареют, теряют силу и хуже плодоносят. Омолаживающая обрезка помогает им
 				восстановиться. Удаление старых ветвей стимулирует рост молодых побегов, улучшает
@@ -237,10 +237,9 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text lg:ml-4">
-			<h2 class="lg:text-2xl">Особенности обрезки плодовых деревьев</h2>
+			<h2 class="lg:text-2xl">Обрезка старых плодовых деревьев</h2>
 			<p>
-				Плодовые деревья требуют особого подхода. Важно не только омолодить крону, но и сохранить
-				урожай.
+				Перед работой оцениваем густоту кроны и состояние основных ветвей. Определяем, какие ветви затеняют крону и какие побеги лучше сохранить.
 			</p>
 			<p>Что мы делаем:</p>
 			<ul>
@@ -273,8 +272,8 @@ const images = [
 	<!-- Features -->
 	<SidebarContent>
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Омолаживающая обрезка по доступной цене</h2>
-			<p>Оставьте заявку и получите расчет!</p>
+			<h2 class="lg:text-2xl">Стоимость омолаживающей обрезки</h2>
+			<p>Омолаживающая обрезка деревьев — от 2 000 ₽. Минимальный заказ — 8 000 ₽.</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать консультацию"
 				idForm="6"
@@ -287,7 +286,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Омолаживающая обрезка деревьев – Цены на услуги от 2 000 ₽</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -300,10 +300,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Омолаживающая обрезка деревьев</td
+								>Омолаживающая обрезка деревьев</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -311,9 +313,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Омолаживающая обрезка тополей</td
+								>Омолаживающая обрезка тополей</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -321,9 +323,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Утилизация порубочных остатков контейнер 27 м³</td
+								>Утилизация порубочных остатков контейнер 27 м³</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -331,9 +333,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Утилизация порубочных остатков контейнер 8 м³</td
+								>Утилизация порубочных остатков контейнер 8 м³</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -341,9 +343,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Порубочный билет</td
+								>Порубочный билет</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -351,10 +353,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								colspan="2"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Минимальная стоимость заказа 8 000 рублей</td
+								>Минимальная стоимость заказа 8 000 рублей</th
 							>
 						</tr>
 					</tbody>
@@ -385,8 +387,8 @@ const images = [
 		<ImageGallery images={images} />
 	</div>
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме омоложения реревьев и кустарников. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме омоложения реревьев и кустарников. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="омолаживающей обрезке деревьев и кустарников" titleForm={SEO.title} />

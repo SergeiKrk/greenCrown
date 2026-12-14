@@ -32,14 +32,14 @@ import Certificates from '../components/blocks/Certificates.astro'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Муравьи на даче? Профессиональная обработка от муравьев – Цены, методы, гаранти',
+	title: 'Уничтожение муравьёв на участке в Москве и области',
 	description:
-		'Профессиональная обработка от муравьев в садах и дачных участках. Эффективно, безопасно и доступно. Цены на услуги от 5000 рублей. Безопасно для людей и животных.'
+		'Обработка садов и дачных участков от муравьёв. Осматриваем территорию, определяем места скопления и согласуем зоны обработки.'
 }
 // - Page Header
 const header = {
-	title: 'Уничтожение <strong>муравьев</strong> на участке',
-	text: 'Профессиональная обработка территории от муравьев. Эффективные препараты, защита участка на весь сезон и комфортный отдых на даче без муравьев и тли.'
+	title: 'Уничтожение <strong>муравьёв</strong> на участке',
+	text: 'Осматриваем участок, определяем места скопления муравьёв и подбираем способ обработки. Перед работой согласуем, какие зоны нужно обработать.'
 }
 const images = [
 	{
@@ -114,14 +114,14 @@ const images = [
 	</section>
 	<SidebarContent classes="bg-neutral-50 dark:bg-neutral-900">
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Обработка от муравьев с гарантией результата</h2>
+			<h2 class="lg:text-2xl">Как проходит обработка участка от муравьёв</h2>
 			<p class="mt-6">
 				<i>Надежное решение проблемы уже после первой обработки.</i>
 			</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать консультацию"
 				idForm="2"
-				titleForm=`${SEO.title}. Блок: Обработка от муравьев с гарантией результата`
+				titleForm=`${SEO.title}. Блок: Как проходит обработка участка от муравьёв`
 			/>
 		</div>
 		<div class="basic-text">
@@ -206,12 +206,7 @@ const images = [
 				профессиональным методам и сертифицированным препаратам результат сохраняется надолго — до 6
 				месяцев.
 			</p>
-			<p>Мы гарантируем:</p>
-			<ul>
-				<li>Полное уничтожение муравейников и тли.</li>
-				<li>Восстановление здоровья почвы и растений.</li>
-				<li>Предотвращение повторного появления муравьев.</li>
-			</ul>
+			<p>Обрабатываем согласованные зоны. После работ даём рекомендации по участку и поясняем, когда может потребоваться повторная обработка.</p>
 			<p>
 				Обратитесь к нам, чтобы забыть о проблеме муравьев и наслаждаться своим садом без
 				вредителей!
@@ -223,9 +218,7 @@ const images = [
 		<div slot="sidebar">
 			<h2 class="lg:text-2xl">Цены на обработку от муравьев</h2>
 			<p>
-				Цены на уничтожение муравьев на даче зависят от типа используемых средств и особенностей
-				местности.
-			</p>
+				Обработка участка до 10 соток по прайсу стоит 7 500 ₽. Для большей площади действуют тарифы из таблицы.</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать консультацию"
 				idForm="5"
@@ -238,7 +231,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Уничтожение муравьёв на участке в Москве и области</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -256,10 +250,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -271,9 +267,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -285,9 +281,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -299,9 +295,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -313,9 +309,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -327,9 +323,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -341,9 +337,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -383,8 +379,8 @@ const images = [
 	</div>
 	<Certificates />
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме обработки территории от муравьев. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме обработки территории от муравьев. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="обработке участка от муравьев" titleForm={SEO.title} />

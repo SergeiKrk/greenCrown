@@ -33,14 +33,14 @@ import Certificates from '../components/blocks/Certificates.astro'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Обработка от борщевика – Цена от 11 000 ₽',
+	title: 'Обработка от борщевика на участке',
 	description:
-		'Борьба с борщевиком с применением безопасных гербицидов и агротехнических методов. Защита здоровья и почвы.'
+		'Обработка участков от борщевика. Подбираем способ работ по площади зарослей и стадии роста растений.'
 }
 // - Page Header
 const header = {
-	title: 'Борьба с <strong>борщевиком</strong>',
-	text: 'Профессиональная обработка от борщевика на вашем участке — Обработаем быстро и без вреда для вашего здоровья'
+	title: 'Уничтожение <strong>борщевика</strong> на участке',
+	text: 'Обрабатываем участки, заросшие борщевиком. Способ работ подбираем по площади зарослей и стадии роста растений.'
 }
 
 const images = [
@@ -177,8 +177,7 @@ const images = [
 	<TextImage
 		title="Как избежать повторного заражения"
 		text=`
-		<p class="mt-2">Чтобы навсегда избавиться от борщевика, нужно использовать комплексный подход. Сначала мы уничтожаем сорняк с помощью безопасных, но эффективных методов. Затем, чтобы предотвратить его возвращение, мы проводим дополнительные агротехнические работы на участке. Это включает в себя мульчирование, вспашку и высевание сорняков, которые будут бороться с борщевиком.</p>
-		<p class="mt-2">Профилактика — важная часть борьбы с этим растением, и мы гарантируем, что ваши усилия не будут напрасными.</p>
+		<p class="mt-2">После обработки может потребоваться повторный осмотр. Если борщевик снова появился, оцениваем, нужна ли дополнительная обработка или агротехнические работы.</p>
 		`
 		image={obrabotkaNasekImg}
 		mobileImage={obrabotkaNasekImg}
@@ -198,11 +197,9 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text lg:ml-4">
-			<h2 class="lg:text-2xl">Методы уничтожения борщевика</h2>
+			<h2 class="lg:text-2xl">Методы борьбы с борщевиком</h2>
 			<p>
-				Для эффективной борьбы с борщевиком мы применяем различные методы, чтобы гарантировать 100%
-				результат. Каждый случай уникален, поэтому мы подбираем подход в зависимости от состояния
-				участка и степени заражения:
+				Метод выбираем по состоянию участка, площади зарослей и стадии роста борщевика.
 			</p>
 			<h3 class="lg:text-2xl">Механическое удаление</h3>
 			<p>
@@ -252,8 +249,7 @@ const images = [
 		<div slot="sidebar">
 			<h2 class="lg:text-2xl">Цены на обработку от борщевика</h2>
 			<p>
-				Цены на уничтожение борщевика на участке зависят от обрабатываемой площади и особенностей
-				рельефа.
+				Стоимость зависит от площади работ и рельефа. Для участка 10–20 соток в прайсе указано от 11 000 ₽.
 			</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать консультацию"
@@ -267,7 +263,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Обработка от борщевика на участке</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -280,10 +277,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>10-20 сотки</td
+								>10-20 сотки</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -291,9 +290,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>21-30 сотки</td
+								>21-30 сотки</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -301,9 +300,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>31-40 соток</td
+								>31-40 соток</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -311,9 +310,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>41-50 соток</td
+								>41-50 соток</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -321,9 +320,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>до 1 Га</td
+								>до 1 Га</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -331,9 +330,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>1-3 Га</td
+								>1-3 Га</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -341,9 +340,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>более 3 Га</td
+								>более 3 Га</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -351,16 +350,16 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								colspan="2"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								><b>Препараты от вредителей</b></td
+								><b>Отдельные позиции прайса: препараты</b></th
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Актара, ВДГ (250 г)</td
+								>Актара, ВДГ (250 г)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -368,9 +367,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Биостимулятор - СУПЕР ГУМИСОЛ (10 л)</td
+								>Биостимулятор - СУПЕР ГУМИСОЛ (10 л)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -406,8 +405,8 @@ const images = [
 	</div>
 	<Certificates />
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме обработки территории от борщевика. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме обработки территории от борщевика. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="борьбе с борщевиком" titleForm={SEO.title} />

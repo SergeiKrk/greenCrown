@@ -29,20 +29,20 @@ import { Image } from 'astro:assets'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Профессиональный уход за деревьями',
+	title: 'Уход за деревьями в Москве и области',
 	description:
 		'Комплексные услуги по уходу за деревьями: опрыскивание, укрепление, обрезка деревьев. Работаем аккуратно и безопасно.'
 }
 // - Page Header
 const header = {
 	title: 'Уход за <strong>деревьями</strong>',
-	text: ''
+	text: 'Ухаживаем за деревьями и кустарниками на участке. Подбираем работы по состоянию растений: обрезку, опрыскивание или укрепление.'
 }
 
 const catCards = {
 	title: 'Услуги по уходу за <strong>деревьями и кустарниками</strong>',
 	description:
-		'Мы предоставляем полный спектр услуг по уходу за зелеными насаждениями. Наша команда заботится о здоровье ваших растений, продлевая их жизнь и сохраняя их красоту.'
+		'При обслуживании деревьев подбираем работы под задачу: опрыскивание — для защиты от болезней и вредителей, укрепление — для поддержки ветвей, обрезку — для удаления повреждённых веток или формирования кроны.'
 }
 
 const catCardsTwo = {
@@ -182,11 +182,10 @@ const images = [
 		<div slot="sidebar">
 			<h2 class="lg:text-2xl">Цены на услуги по уходу за деревьями</h2>
 			<p>
-				Узнайте стоимость услуг по уходу за растениями: цена зависит от объема работ и сложности
-				обрабатываемой территории.
+				Стоимость зависит от объёма работ и сложности участка. Минимальный заказ — 8 000 ₽.
 			</p>
 			<FeedbackFormButton
-				titleBtnz="Заказать консультацию"
+				titleBtnz="Уточнить стоимость ухода"
 				idForm="2"
 				titleForm=`${SEO.title}. Блок: Цены`
 			/>
@@ -197,7 +196,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Уход за деревьями в Москве и области</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -210,10 +210,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Опрыскивание 10-20 деревьев и кустарников (Выезд бригады).</td
+								>Опрыскивание 10-20 деревьев и кустарников (Выезд бригады).</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -221,10 +223,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
 								>Профилактика и лечение. В результате здоровье и рост всех деревьев и кустарников
-								(Выезд бригады).</td
+								(Выезд бригады).</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -232,10 +234,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
 								>Защита и стимуляция роста. Комплексное решение для лечения, профилактики и
-								стимуляции роста деревьев и кустов (Выезд бригады).</td
+								стимуляции роста деревьев и кустов (Выезд бригады).</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -243,9 +245,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Установка тросовой системы стабилизации</td
+								>Установка тросовой системы стабилизации</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -253,9 +255,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Установка текстильной (кобра) системы стабилизации</td
+								>Установка текстильной (кобра) системы стабилизации</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -263,9 +265,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Установка стягивающего металлического хомута</td
+								>Установка стягивающего металлического хомута</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -273,9 +275,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Установка тросовой системы с применением якоря в земле (винт.свая)</td
+								>Установка тросовой системы с применением якоря в земле (винт.свая)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -283,9 +285,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Омолаживающая обрезка деревьев</td
+								>Омолаживающая обрезка деревьев</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -293,9 +295,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Омолаживающая обрезка тополей</td
+								>Омолаживающая обрезка тополей</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -303,9 +305,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Декоративная обрезка кустарников (за 1 шт.)</td
+								>Декоративная обрезка кустарников (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -313,9 +315,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Декоративная обрезка деревьев (за 1 шт.)</td
+								>Декоративная обрезка деревьев (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -323,9 +325,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Декоративная обрезка крупных деревьев (за 1 шт.)</td
+								>Декоративная обрезка крупных деревьев (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -333,9 +335,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Декоративная обрезка плодовых деревьев (за 1 шт.)</td
+								>Декоративная обрезка плодовых деревьев (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -343,9 +345,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Декоративная обрезка живой изгороди (за пог.м.)</td
+								>Декоративная обрезка живой изгороди (за пог.м.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -353,9 +355,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Лиственные, одноствольные деревья (за 1 шт.)</td
+								>Лиственные, одноствольные деревья (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -363,9 +365,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Обрезка хвойных деревьев — ели и сосны (за 1 шт.)</td
+								>Обрезка хвойных деревьев — ели и сосны (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -373,9 +375,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Многоствольные, деревья с раскидистой кроной, дубы (за 1 шт.)</td
+								>Многоствольные, деревья с раскидистой кроной, дубы (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -383,9 +385,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Удаление сухостойных и аварийных вершин (макушек) деревьев (за 1 шт.)</td
+								>Удаление сухостойных и аварийных вершин (макушек) деревьев (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -393,9 +395,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Обрезка плодовых деревьев(за 1 шт.)</td
+								>Обрезка плодовых деревьев(за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -403,9 +405,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Утилизация порубочных остатков контейнер 27 м³</td
+								>Утилизация порубочных остатков контейнер 27 м³</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -413,9 +415,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Утилизация порубочных остатков контейнер 8 м³</td
+								>Утилизация порубочных остатков контейнер 8 м³</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -423,9 +425,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Порубочный билет</td
+								>Порубочный билет</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -433,10 +435,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								colspan="2"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Минимальная стоимость заказа 8 000 рублей</td
+								>Минимальная стоимость заказа 8 000 рублей</th
 							>
 						</tr>
 					</tbody>

@@ -33,14 +33,14 @@ import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
 	title:
-		'Лесопатологическое обследование деревьев, диагностика и экспертиза болезней ваших растений',
+		'Обследование деревьев в Москве и области',
 	description:
 		'Профессиональная экспертиза и обследование деревьев. Выявление заболеваний, анализ состояния, рекомендации по уходу. Сохраните здоровье и красоту ваших зелёных насаждений.'
 }
 // - Page Header
 const header = {
 	title: 'Лесопатологическое <strong>обследование деревьев</strong>',
-	text: 'Профессиональная диагностика для выявления болезней, вредителей и повреждений.'
+	text: 'Осматриваем крону, ствол и видимые корни. Оцениваем признаки болезней, вредителей и повреждений. По результатам объясняем, какие меры нужны дереву.'
 }
 const images = [
 	{
@@ -75,8 +75,7 @@ const images = [
 						<blockquote class="p-6 leading-relaxed">
 							<p class="mb-2 text-sm font-light">
 								<i>
-									Лесопатологическое обследование и экспертиза дерева. Современные методы. Гарантия
-									безопасности участка.
+									По итогам обследования объясним, в каком состоянии деревья и какие работы стоит рассмотреть.
 								</i>
 							</p>
 							<p class="mt-1">
@@ -127,21 +126,12 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h3 class="lg:text-2xl">Обследование деревьев: излишество или жизненная необходимость?</h3>
+			<h3 class="lg:text-2xl">Когда стоит обследовать дерево</h3>
 			<p>
-				Деревья. Мы проходим мимо них ежедневно, редко задумываясь, что скрывается под их корой. Они
-				дают тень, украшают улицы и дворы, но действительно ли мы понимаем, насколько сложна их
-				жизнь? Они болеют, стареют, и да, иногда становятся смертельной угрозой. Что делать? Ответ
-				прост: обследование деревьев.
+				Обследование стоит обсудить, если на стволе появились трещины или грибковые наросты, начали усыхать ветви либо заметны повреждения корней. Осмотр помогает понять, нужна ли дополнительная диагностика.
 			</p>
 
-			<p>
-				Да, профессиональная диагностика зелёных насаждений — это не каприз, а жизненная
-				необходимость. Без неё вы можете не заметить, как ваш любимый дуб готовится свалиться на ваш
-				забор или автомобиль. Это не гипотеза, это реальность.
-			</p>
-
-			<h3 class="lg:text-2xl">Основные этапы обследования</h3>
+			<h3 class="lg:text-2xl">Что проверяем при визуальном осмотре</h3>
 			<p>
 				Визуальная оценка:
 				<ul>
@@ -156,8 +146,7 @@ const images = [
 	</SidebarContent>
 	<SidebarContent>
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Лесопатология:</h2>
-			<p>Что такое лесопатологическое обследование?</p>
+			<h2 class="lg:text-2xl">Диагностика состояния деревьев</h2>
 			<FeedbackFormButton
 				titleBtnz="Заказать консультацию"
 				idForm="4"
@@ -195,7 +184,7 @@ const images = [
 	/>
 	<SidebarContent>
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Почему стоит выбрать профессионалов</h2>
+			<h2 class="lg:text-2xl">Что вы получите после обследования</h2>
 			<p class="mt-6">
 				Красивый и ухоженный ландшафт нравится всем. Но что, если вы не знаете, что делать с
 				деревом, которое внезапно перестало расти или "покрылось" странными пятнами? Здесь и нужен
@@ -204,7 +193,7 @@ const images = [
 			<FeedbackFormButton
 				titleBtnz="Заказать консультацию"
 				idForm="5"
-				titleForm=`${SEO.title}. Блок: Почему стоит выбрать профессионалов`
+				titleForm=`${SEO.title}. Блок: Что вы получите после обследования`
 			/>
 		</div>
 		<div class="basic-text lg:ml-4">
@@ -311,7 +300,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Обследование деревьев в Москве и области</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -329,11 +319,13 @@ const images = [
 								>Цена, ₽</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
 								>Первичное обследование, выезд консультанта для лесопатологической экспертизы и
-								расчет примерной стоимости работ</td
+								расчет примерной стоимости работ</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -345,9 +337,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Профессиональная консультация по одной проблеме</td
+								>Профессиональная консультация по одной проблеме</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -358,9 +350,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Учет посадок (маркировка)</td
+								>Учет посадок (маркировка)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -372,10 +364,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
 								>Детальный осмотр древесных насаждений (ландшафтная таксация, оценивание состояния,
-								проверка на вредителей и болезни).</td
+								проверка на вредителей и болезни).</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -387,10 +379,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
 								>Составление документации о санитарном и общем состоянии растений, а также плана
-								оздоровительных мероприятий.</td
+								оздоровительных мероприятий.</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -402,9 +394,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Чертеж объекта с обозначенными деревьями</td
+								>Чертеж объекта с обозначенными деревьями</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -416,9 +408,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Чертеж объекта с обозначенными деревьями</td
+								>Чертеж объекта с обозначенными деревьями</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -430,17 +422,17 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								colspan="3">Минимальный заказ на сумму 5000 рублей.</td
+								colspan="3">Минимальный заказ на сумму 5000 рублей.</th
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
 								colspan="3"
 								>Точная стоимость услуг будет известна после осмотра участка, стоимость выезда –
-								2500 рублей.</td
+								2500 рублей.</th
 							>
 						</tr>
 					</tbody>
@@ -471,8 +463,8 @@ const images = [
 		<ImageGallery images={images} />
 	</div>
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме обследования деревьев. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме обследования деревьев. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="обследованию деревьев" titleForm={SEO.title} />

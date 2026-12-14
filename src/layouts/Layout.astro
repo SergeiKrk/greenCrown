@@ -25,9 +25,10 @@ type Props = {
 	description?: string
 	ogImage?: string
 	noindex?: boolean
+	minimumServicePrice?: number
 }
 // Page Metadata
-const { title, description, ogImage, noindex } = Astro.props
+const { title, description, ogImage, noindex, minimumServicePrice } = Astro.props
 const pagePath = Astro.url.pathname.replace(/\/$/, '')
 const serviceName = serviceNames[pagePath]
 const showServiceArea = serviceName || pagePath === '/about'
@@ -39,7 +40,17 @@ const serviceSchema = serviceName && {
 	name: serviceName,
 	url: serviceUrl.href,
 	provider: { '@type': 'Organization', '@id': 'https://green-crown.ru/#organization', name: 'Green Crown' },
-	areaServed: serviceAreas
+	areaServed: serviceAreas,
+	...(minimumServicePrice !== undefined && {
+		offers: {
+			'@type': 'Offer',
+			priceSpecification: {
+				'@type': 'PriceSpecification',
+				minPrice: minimumServicePrice,
+				priceCurrency: 'RUB'
+			}
+		}
+	})
 }
 ---
 

@@ -28,14 +28,14 @@ import { Image } from 'astro:assets'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Прополка сорняков вручную - Цена от 1600 ₽ за сотку',
+	title: 'Прополка сорняков вручную в Москве и области',
 	description:
 		'Ручная прополка – безвредный метод удаления сорняков. Чистый сад, плодородная почва, безопасность для растений!'
 }
 // - Page Header
 const header = {
 	title: 'Прополка <strong>сорняков</strong> вручную',
-	text: 'Поможем избавить ваш участок от сорняков без вреда для почвы'
+	text: 'Удаляем сорняки вручную на грядках, клумбах и вдоль садовых дорожек. Перед работой согласуем, какие зоны нужно прополоть.'
 }
 
 const images = [
@@ -124,14 +124,11 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h3 class="lg:text-2xl">Почему ручная прополка – лучший выбор?</h3>
+			<h3 class="lg:text-2xl">Когда подходит ручная прополка участка</h3>
 			<p>
-				Ручная прополка – это полное удаление сорняков без вредной химии. Она безопасна для людей,
-				животных и культурных растений. Почва остается чистой и получает больше кислорода. Это
-				улучшает ее структуру и повышает плодородие. Метод подходит для любых участков: огородов,
-				теплиц, клумб и газонов.
+				Ручная прополка подходит для мест, где сорняки растут рядом с культурными растениями. Удаляем их вручную в согласованных зонах.
 			</p>
-			<h3 class="lg:text-2xl">Где выполняем работу:</h3>
+			<h3 class="lg:text-2xl">Прополка грядок, клумб и других зон</h3>
 			<ul>
 				<li>Огороды и дачные участки;</li>
 				<li>Теплицы и парники;</li>
@@ -153,8 +150,8 @@ const images = [
 	<!-- Features -->
 	<SidebarContent>
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Цена услуги</h2>
-			<p>Стоимость услуги по ручной проколке сорняков зависит от объема и сложности работы.</p>
+			<h2 class="lg:text-2xl">Цена ручной прополки</h2>
+			<p>Стоимость зависит от площади и сложности работы. Для 1–2 соток — от 5 500 ₽ за работу. Для участков более 50 соток — от 1 600 ₽ за сотку.</p>
 			<FeedbackFormButton titleBtnz="Заказать" idForm="3" titleForm=`${SEO.title}. Блок: Цена` />
 		</div>
 		<div class="basic-text">
@@ -163,7 +160,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Прополка сорняков вручную в Москве и области</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -176,10 +174,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>1-2 сотки</td
+								>1-2 сотки</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -187,9 +187,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>3-4 сотки</td
+								>3-4 сотки</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -197,9 +197,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>5-10 соток</td
+								>5-10 соток</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -207,9 +207,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>11-20 соток</td
+								>11-20 соток</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -217,9 +217,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>21-50 соток</td
+								>21-50 соток</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -227,9 +227,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>более 50 соток</td
+								>более 50 соток</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"

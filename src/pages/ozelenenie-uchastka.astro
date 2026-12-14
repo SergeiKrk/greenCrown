@@ -33,14 +33,14 @@ import Steps from '../components/ui/Steps.astro'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Озеленение и благоустройство территории – Цены на услуги от 200 ₽/м²',
+	title: 'Озеленение участка в Москве и области',
 	description:
 		'Профессиональное озеленение участка, услуги по благоустройству участков, созданию парков и садов. Мы создадим уютный зеленый уголок с учетом всех ваших пожеланий.'
 }
 // - Page Header
 const header = {
-	title: '<strong>Озеленение</strong> территории <strong>участка</strong> под ключ',
-	text: 'Услуги по созданию красивого сада на вашем участке. Озеленение с учетом всех особенностей почвы'
+	title: '<strong>Озеленение</strong> участка',
+	text: 'Подбираем растения, готовим почву, высаживаем деревья и кустарники и устраиваем газон. Состав работ согласуем с учётом особенностей участка.'
 }
 type steps = {
 	title: string
@@ -69,7 +69,7 @@ const steps: steps[] = [
 	},
 	{
 		title: 'Установка дополнительных элементов',
-		text: 'Монтаж дорожек, освещения и декоративных элементов, а также системы полива.'
+		text: 'Дорожки, освещение, декоративные элементы и систему полива обсуждаем отдельно при согласовании проекта.'
 	},
 	{
 		title: 'Уход и поддержание озеленения',
@@ -88,7 +88,7 @@ const endstep = {
 const images = [
 	{
 		src: ll1,
-		alt: 'Озеленение территории участка под ключ'
+		alt: 'Озеленение территории'
 	},
 	{
 		src: ll2,
@@ -96,7 +96,7 @@ const images = [
 	},
 	{
 		src: ll3,
-		alt: 'Озеленение участка под ключ'
+		alt: 'Озеленение участка'
 	},
 	{
 		src: ll4,
@@ -159,7 +159,7 @@ const images = [
 		<div slot="sidebar">
 			<h2 class="lg:text-2xl">Озеленение территории</h2>
 			<p class="mt-6">
-				<i>Озеленение и благоустройство территории под ключ – преобразите свой участок!</i>
+				<i>Обсудим, какие работы по озеленению нужны на вашем участке.</i>
 			</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать"
@@ -168,7 +168,7 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h3 class="lg:text-2xl">Почему это важно?</h3>
+			<h3 class="lg:text-2xl">Зачем озеленять участок?</h3>
 			<p>
 				<i
 					>Озеленение — это не только красивый декор, но и улучшение качества жизни. Зеленые зоны
@@ -217,7 +217,7 @@ const images = [
 	<TextImage
 		title="Почему стоит выбрать нас"
 		text=`
-		<p class="mt-2">Мы предлагаем комплексные услуги по озеленению и благоустройству территории. От создания проекта до реализации, мы гарантируем высокое качество и внимание к каждому деталю. Наши специалисты имеют многолетний опыт, поэтому вы можете быть уверены, что все работы будут выполнены в срок и в рамках бюджета. Мы учитываем все ваши пожелания, а также особенности участка, чтобы создать идеальное пространство для отдыха и проживания. Свяжитесь с нами, и мы сделаем ваш участок зеленым и красивым!</p>
+		<p class="mt-2">Согласуем в проекте расположение посадок, газона и дополнительных элементов. Объём подготовки и перечень работ обсуждаем после оценки участка.</p>
 		`
 		image={obrabotkaNasekImg}
 		mobileImage={obrabotkaNasekImg}
@@ -237,15 +237,15 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h3 class="lg:text-2xl">Этапы озеленения - шаг за шагом</h3>
+			<h2 class="lg:text-2xl">Этапы озеленения - шаг за шагом</h2>
 			<Steps steps={steps} endstep={endstep} />
 		</div>
 	</SidebarContent>
 	<!-- Features -->
 	<SidebarContent classes="bg-neutral-50 dark:bg-neutral-900">
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Озеленение территории по доступной цене за м²</h2>
-			<p>Оставьте заявку и получите расчет!</p>
+			<h2 class="lg:text-2xl">Стоимость озеленения территории</h2>
+			<p>Укладка рулонного газона — от 200 ₽/м². Тарифы на другие работы указаны в таблице. Минимальный заказ — 15 000 ₽.</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать консультацию"
 				idForm="5"
@@ -258,7 +258,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Озеленение участка в Москве и области</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -271,10 +272,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Рулонный газон</td
+								>Рулонный газон</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -282,9 +285,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Укладка рулонного газона</td
+								>Укладка рулонного газона</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -292,9 +295,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Посевной газон под ключ</td
+								>Посевной газон под ключ</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -302,9 +305,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Сосна кедровая</td
+								>Сосна кедровая</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -312,9 +315,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Туя западная Брабант</td
+								>Туя западная Брабант</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -322,9 +325,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Туя западная Смарагд</td
+								>Туя западная Смарагд</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -332,9 +335,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Сосна горная</td
+								>Сосна горная</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -342,9 +345,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Ель обыкновенная (сибирская)</td
+								>Ель обыкновенная (сибирская)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -352,9 +355,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Ель сербская</td
+								>Ель сербская</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -362,9 +365,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Пихта одноцветная</td
+								>Пихта одноцветная</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -372,9 +375,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Пихта корейская</td
+								>Пихта корейская</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -382,9 +385,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Ель колючая Хупси</td
+								>Ель колючая Хупси</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -392,10 +395,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								colspan="2"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Минимальная стоимость заказа 15 000 рублей</td
+								>Минимальная стоимость заказа 15 000 рублей</th
 							>
 						</tr>
 					</tbody>
@@ -426,8 +429,8 @@ const images = [
 		<ImageGallery images={images} />
 	</div>
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме озеленения. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме озеленения. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="озеленению участка" titleForm={SEO.title} />

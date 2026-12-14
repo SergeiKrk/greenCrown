@@ -33,14 +33,14 @@ import Certificates from '../components/blocks/Certificates.astro'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Уничтожение кротов на участке – профессиональная служба по уничтожению кротов',
+	title: 'Борьба с кротами на участке',
 	description:
-		'Служба по уничтожению кротов на участке и даче. Применяем эффективные средства и методы для борьбы с кротами. Профессиональная обработка участка с гарантией качества и доступной ценой.'
+		'Борьба с кротами на даче и в саду. Осматриваем ходы, оцениваем повреждения и согласуем способ обработки участка.'
 }
 // - Page Header
 const header = {
 	title: 'Борьба с <strong>кротами</strong> на участке',
-	text: 'Профессиональная борьба с кротами на даче и участке. Надежная обработка, доступные цены и долгосрочный эффект.'
+	text: 'Осматриваем участок, ищем активные кротовые ходы и оцениваем повреждения. По результатам осмотра согласуем способ работ.'
 }
 const images = [
 	{
@@ -134,9 +134,7 @@ const images = [
 			<p>
 				Мы применяем проверенные и эффективные способы борьбы с кротами, которые обеспечат
 				долгосрочную защиту вашего участка. С помощью наших услуг вы забудете о поврежденной почве и
-				растениях, а ваш сад снова станет местом отдыха и уюта. Мы гарантируем результат и
-				безопасность всех использованных средств.
-			</p>
+				растениях, а ваш сад снова станет местом отдыха и уюта. После осмотра согласуем способ работ.</p>
 		</div>
 	</SidebarContent>
 	<SidebarContent>
@@ -168,12 +166,12 @@ const images = [
 				<li>Полную защиту сада, огорода или дачи.</li>
 				<li>Профилактические меры, чтобы кроты не вернулись.</li>
 			</ul>
-			<p>Наш подход гарантирует сохранность вашего участка и спокойствие.</p>
+			<p>Если после работ появились новые кротовины, сообщите нам. Обсудим дальнейшие меры по защите участка от кротов.</p>
 		</div>
 	</SidebarContent>
 	<TextImage
-		title="Как мы проводим обработку от крыс"
-		text='<p class="mt-2">Мы обеспечиваем комплексный подход к борьбе с кротами:</p><ol class="mt-2"><li>Осмотр территории. Наши специалисты оценивают ситуацию, выявляют активные ходы и повреждения.</li><li>Подбор метода. Используем индивидуальные решения: механические ловушки, современные отпугиватели, безопасные препараты и эффективные дымовые шашки.</li><li>Обработка. Проводим работу аккуратно, не нарушая инфраструктуру участка.</li><li>Контроль результата. Проверяем эффект и даем рекомендации, чтобы кроты не вернулись.</li></ol><p class="mt-2">Мы работаем с участками любого типа: дачи, огороды, сады. Все применяемые средства сертифицированы и безопасны для детей	, животных и растений.</p>'
+		title="Как мы проводим обработку от кротов"
+		text='<p class="mt-2">Мы обеспечиваем комплексный подход к борьбе с кротами:</p><ol class="mt-2"><li>Осмотр территории. Наши специалисты оценивают ситуацию, выявляют активные ходы и повреждения.</li><li>Подбор метода. Используем индивидуальные решения: механические ловушки, современные отпугиватели, безопасные препараты и эффективные дымовые шашки.</li><li>Обработка. Проводим работу аккуратно, не нарушая инфраструктуру участка.</li><li>Контроль результата. Проверяем эффект и даем рекомендации, чтобы кроты не вернулись.</li></ol><p class="mt-2">Мы работаем с участками любого типа: дачи, огороды, сады. Перед работой объясняем условия для выбранного метода.</p>'
 		image={obrabotkaNasekImg}
 		mobileImage={obrabotkaNasekImg}
 		imagePosition="left"
@@ -192,7 +190,7 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text lg:ml-4">
-			<h3 class="lg:text-2xl">Методы и технологии</h3>
+			<h3 class="lg:text-2xl">Как выбираем способ борьбы с кротами</h3>
 			<p>Для борьбы с кротами мы используем только проверенные и современные методы:</p>
 			<ul>
 				<li>
@@ -213,7 +211,7 @@ const images = [
 			</ul>
 			<p>
 				Мы подбираем метод обработки индивидуально, с учетом особенностей вашего участка. Все работы
-				выполняются безопасно для людей, домашних животных и растений, с гарантией результата.
+				согласуются с владельцем участка до начала работ.
 			</p>
 		</div>
 	</SidebarContent>
@@ -221,9 +219,7 @@ const images = [
 		<div slot="sidebar">
 			<h2 class="lg:text-2xl">Цены на обработку от кротов</h2>
 			<p>
-				Цена на обработку участка от кротов зависит от необходимого объема работы и препаратов. Мы
-				предлагаем доступные цены с возможностью выбора подходящих вариантов по стоимости.
-			</p>
+				Обработка участка до 10 соток по прайсу стоит 7 500 ₽. Для большей площади действуют тарифы из таблицы.</p>
 			<FeedbackFormButton
 				titleBtnz="Заявка на консультацию"
 				idForm="5"
@@ -236,7 +232,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Борьба с кротами на участке</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -254,10 +251,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -269,9 +268,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -283,9 +282,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -297,9 +296,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -311,9 +310,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -325,9 +324,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -339,9 +338,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Площадь участка</td
+								>Площадь участка</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -381,8 +380,8 @@ const images = [
 	</div>
 	<Certificates />
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме обработки территории от кротов. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме обработки территории от кротов. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="борьбе с кротами" titleForm={SEO.title} />

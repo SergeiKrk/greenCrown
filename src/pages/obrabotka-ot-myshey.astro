@@ -32,14 +32,14 @@ import Certificates from '../components/blocks/Certificates.astro'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Обработка дачи и участка от мышей – профессиональная защита зимой и летом',
+	title: 'Уничтожение мышей в доме и на участке',
 	description:
-		'Эффективное уничтожение мышей на даче, участке и в доме. Безопасные методы борьбы с гарантией. Узнайте цену!'
+		'Обработка от мышей в доме, на даче и участке. Осматриваем места активности грызунов и согласуем способ обработки.'
 }
 // - Page Header
 const header = {
 	title: 'Обработка от <strong>мышей</strong>',
-	text: 'Профессиональная обработка дома и участка от мышей. Эффективное уничтожение грызунов с гарантией результата и доступными ценами.'
+	text: 'Обрабатываем от мышей дома, дачи и участки. При осмотре ищем места активности мышей и пути, по которым они могут проникать в помещение. Затем согласуем способ обработки.'
 }
 const images = [
 	{
@@ -113,7 +113,7 @@ const images = [
 	</section>
 	<SidebarContent classes="bg-neutral-50 dark:bg-neutral-900">
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Травля мышей на даче</h2>
+			<h2 class="lg:text-2xl">Дератизация участка от мышей</h2>
 			<p class="mt-6">
 				<i
 					>Закажите профессиональную обработку участка от мышей и забудьте о вредителях раз и
@@ -123,7 +123,7 @@ const images = [
 			<FeedbackFormButton
 				titleBtnz="Заказать консультацию"
 				idForm="2"
-				titleForm=`${SEO.title}. Блок: Травля мышей на даче`
+				titleForm=`${SEO.title}. Блок: Дератизация участка от мышей`
 			/>
 		</div>
 		<div class="basic-text">
@@ -173,7 +173,7 @@ const images = [
 			<p class="mt-6">
 				<i>
 					Если народные средства оказались не такими эффективными, как вам хотелось бы, просто
-					позвоните нам. - Мы избавим вас от мышей с гарантией!
+					позвоните нам. - Обсудим, какие зоны нужно обработать.
 				</i>
 			</p>
 			<FeedbackFormButton
@@ -205,14 +205,8 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h3>Ожидаемые результаты</h3>
-			<p>
-				После обработки участка от мышей, вы сразу заметите результат: вредители исчезнут, а ваш
-				участок и дом останутся в безопасности. Мы гарантируем, что мыши больше не будут создавать
-				проблемы, а долгосрочные результаты сохранятся. Все методы безопасны для вас и ваших
-				домашних животных, а стоимость услуги вполне оправдана её качеством. С нами ваш дом станет
-				чистым и защищённым.
-			</p>
+			<h3>Что делать после обработки</h3>
+			<p> После работ объясняем, как ограничить доступ мышей к корму и закрыть возможные пути проникновения. Если следы активности появились снова, обсудим дальнейшие действия.</p>
 		</div>
 	</SidebarContent>
 	<!-- Features -->
@@ -220,9 +214,7 @@ const images = [
 		<div slot="sidebar">
 			<h2 class="lg:text-2xl">Цены на обработку от мышей</h2>
 			<p>
-				Цена на обработку участка от мышей зависит от объема работы и выбранного метода. Мы
-				предлагаем доступные цены с возможностью выбора подходящих вариантов по стоимости.
-			</p>
+				Обработка участка до 10 соток по прайсу стоит 7 500 ₽. Стоимость работ в помещении уточняем отдельно.</p>
 			<FeedbackFormButton
 				titleBtnz="Заказать обработку"
 				idForm="6"
@@ -235,7 +227,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Уничтожение мышей в доме и на участке</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -248,10 +241,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>До 10 соток</td
+								>До 10 соток</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -259,9 +254,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>11 - 30 соток</td
+								>11 - 30 соток</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -269,9 +264,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>31 - 50 соток</td
+								>31 - 50 соток</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -279,9 +274,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>1 Га</td
+								>1 Га</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -289,9 +284,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>от 3 Га</td
+								>от 3 Га</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -327,8 +322,8 @@ const images = [
 	</div>
 	<Certificates />
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме обработки территории и помещений от мышей. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме обработки территории и помещений от мышей. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="обработке участка и помещений от мышей" titleForm={SEO.title} />

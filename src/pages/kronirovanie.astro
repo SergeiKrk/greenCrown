@@ -33,14 +33,14 @@ import Steps from '../components/ui/Steps.astro'
 import FeedbackFormButton from '../components/ui/FeedbackFormButton.astro'
 // - SEO
 const SEO = {
-	title: 'Кронирование деревьев – Цены на услуги от 2 500 ₽ за дерево',
+	title: 'Кронирование деревьев в Москве и области',
 	description:
-		'Предлагаем услуги по кронированию деревьев: санитарное, декоративное и омолаживающее. Профессиональная обрезка с вывозом порубочных остатков.'
+		'Уменьшаем высоту или объём кроны. Согласуем работу после осмотра, убираем спиленные ветви. Вывоз древесины возможен по желанию заказчика.'
 }
 // - Page Header
 const header = {
 	title: '<strong>Кронирование</strong> деревьев',
-	text: 'Работы по кронированию в Москве — от диагностики до уборки территории'
+	text: 'Уменьшаем высоту или объём кроны. Перед работой осматриваем ствол и ветви и согласуем, какую часть кроны можно убрать.'
 }
 type steps = {
 	title: string
@@ -62,7 +62,7 @@ const steps: steps[] = [
 ]
 const endstep = {
 	title: 'Уборка территории',
-	text: 'После завершения работ территория очищается от спиленных ветвей и древесных отходов. По желанию заказчика возможен вывоз древесины.'
+	text: 'После кронирования убираем спиленные ветви и древесные отходы. По желанию заказчика можем вывезти древесину.'
 }
 
 const images = [
@@ -171,7 +171,7 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h2 class="lg:text-2xl">Виды кронирования</h2>
+			<h2 class="lg:text-2xl">Услуги кронирования деревьев</h2>
 			<h3 class="lg:text-2xl">Декоративное кронирование</h3>
 			<p>
 				Эта процедура придает дереву красивую и аккуратную форму. Ее проводят в парках, скверах, на
@@ -188,9 +188,7 @@ const images = [
 			</p>
 			<h3 class="lg:text-2xl">Облегчающее кронирование</h3>
 			<p>
-				Процедура направлена на уменьшение густоты кроны. Это снижает нагрузку на ствол и
-				предотвращает облом ветвей при сильном ветре, снегопаде или обледенении. Осветление кроны
-				также улучшает доступ солнечного света к нижним ветвям и соседним растениям.
+				Прореживаем крону, чтобы уменьшить нагрузку на ствол и улучшить доступ света к нижним ветвям и соседним растениям.
 			</p>
 			<h3 class="lg:text-2xl">Омолаживающее кронирование</h3>
 			<p>
@@ -245,7 +243,7 @@ const images = [
 			/>
 		</div>
 		<div class="basic-text">
-			<h3 class="lg:text-2xl">Этапы работ - шаг за шагом</h3>
+			<h2 class="lg:text-2xl">Этапы работ - шаг за шагом</h2>
 			<p>
 				Кронирование деревьев – это сложный процесс, требующий профессионального подхода. Работы
 				проходят в несколько этапов:
@@ -256,10 +254,10 @@ const images = [
 	<!-- Features -->
 	<SidebarContent>
 		<div slot="sidebar">
-			<h2 class="lg:text-2xl">Кронирование деревьев по доступной цене</h2>
-			<p>Оставьте заявку и получите расчет!</p>
+			<h2 class="lg:text-2xl">Стоимость кронирования деревьев</h2>
+			<p>Цена кронирования одноствольного лиственного дерева — от 2 500 ₽ за дерево. Минимальный заказ — 8 000 ₽.</p>
 			<FeedbackFormButton
-				titleBtnz="Заказать консультацию"
+				titleBtnz="Уточнить стоимость кронирования"
 				idForm="6"
 				titleForm=`${SEO.title}. Блок: Цена`
 			/>
@@ -270,7 +268,8 @@ const images = [
 					class="w-full border-separate rounded border border-slate-200 text-left"
 					cellspacing="0"
 				>
-					<tbody>
+					<caption class="sr-only">Цены — Кронирование деревьев в Москве и области</caption>
+					<thead>
 						<tr>
 							<th
 								scope="col"
@@ -283,10 +282,12 @@ const images = [
 								>Цена</th
 							>
 						</tr>
+					</thead>
+					<tbody>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Лиственные, одноствольные деревья (за 1 шт.)</td
+								>Лиственные, одноствольные деревья (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -294,9 +295,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Обрезка хвойных деревьев — ели и сосны (за 1 шт.)</td
+								>Обрезка хвойных деревьев — ели и сосны (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -304,9 +305,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Многоствольные, деревья с раскидистой кроной, дубы (за 1 шт.)</td
+								>Многоствольные, деревья с раскидистой кроной, дубы (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -314,9 +315,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Удаление сухостойных и аварийных вершин (макушек) деревьев (за 1 шт.)</td
+								>Удаление сухостойных и аварийных вершин (макушек) деревьев (за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -324,9 +325,9 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Обрезка плодовых деревьев(за 1 шт.)</td
+								>Обрезка плодовых деревьев(за 1 шт.)</th
 							>
 							<td
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
@@ -334,10 +335,10 @@ const images = [
 							>
 						</tr>
 						<tr class="transition-colors duration-300 hover:bg-slate-50">
-							<td
+							<th scope="row"
 								colspan="2"
 								class="text-md border-l border-t border-slate-200 stroke-slate-500 px-6 py-4 text-slate-500 transition duration-300 first:border-l-0"
-								>Минимальная стоимость заказа 8 000 рублей</td
+								>Минимальная стоимость заказа 8 000 рублей</th
 							>
 						</tr>
 					</tbody>
@@ -368,8 +369,8 @@ const images = [
 		<ImageGallery images={images} />
 	</div>
 	<FAQ
-		title="ЧаВо"
-		text="Здесь мы собрали все самые популярные вопросу по теме кронирования. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
+		title="Часто задаваемые вопросы"
+		text="Здесь мы собрали все самые популярные вопросы по теме кронирования. Если у вас всё же останутся вопросы, оставьте заявку на консультацию ниже 👇."
 		data={faqIntegrations}
 	/>
 	<CTA titleR="кронированию деревьев" titleForm={SEO.title} />
