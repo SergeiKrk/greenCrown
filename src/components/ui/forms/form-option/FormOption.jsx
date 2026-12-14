@@ -36,6 +36,7 @@ export default function FormOption({ titleForm, idForm }) {
 	const [error, setError] = useState('')
 	const [isSubmitting, setIsSubmitting] = useState(false)
 	const [formTime, setFormTime] = useState('')
+	const [captchaNeeded, setCaptchaNeeded] = useState(false)
 
 	const wrapperRef = useRef(null)
 	const formRef = useRef(null)
@@ -48,19 +49,49 @@ export default function FormOption({ titleForm, idForm }) {
 		setFormTime(Date.now())
 	}, [])
 
+	// Closed dialogs and forms below the fold do not need a CAPTCHA yet.
+	useEffect(() => {
+		const form = formRef.current
+		if (!form) return
+		const activate = () => setCaptchaNeeded(true)
+		const dialog = form.closest('dialog')
+		if (dialog) {
+			const checkOpen = () => {
+				if (dialog.open) activate()
+			}
+			const observer = new MutationObserver(checkOpen)
+			observer.observe(dialog, { attributes: true, attributeFilter: ['open'] })
+			checkOpen()
+			return () => observer.disconnect()
+		}
+
+		const observer = new IntersectionObserver((entries) => {
+			if (entries.some((entry) => entry.isIntersecting)) {
+				activate()
+				observer.disconnect()
+			}
+		}, { rootMargin: '200px 0px' })
+		observer.observe(form)
+		form.addEventListener('focusin', activate, { once: true })
+		return () => {
+			observer.disconnect()
+			form.removeEventListener('focusin', activate)
+		}
+	}, [])
 	// Load captcha script if not present
 	useEffect(() => {
-		if (window.smartCaptcha) return
+		if (!captchaNeeded || window.smartCaptcha) return
 		if (document.querySelector('script[src*="smartcaptcha.yandexcloud.net/captcha.js"]')) return
 
 		const script = document.createElement('script')
 		script.src = 'https://smartcaptcha.yandexcloud.net/captcha.js?render=onload'
 		script.async = true
 		document.body.appendChild(script)
-	}, [])
+	}, [captchaNeeded])
 
 	// Render captcha widget
 	useEffect(() => {
+		if (!captchaNeeded) return
 		let cancelled = false
 		let intervalId = null
 
@@ -90,7 +121,7 @@ export default function FormOption({ titleForm, idForm }) {
 			cancelled = true
 			if (intervalId !== null) window.clearInterval(intervalId)
 		}
-	}, [])
+	}, [captchaNeeded])
 
 	// On tab switch: clear input and error (do NOT reset captcha)
 	useEffect(() => {

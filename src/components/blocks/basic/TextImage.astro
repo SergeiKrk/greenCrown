@@ -58,6 +58,8 @@ const {
 				{mobileImage && <source srcset={mobileImage.src} media="(max-width: 1024px)" />}
 				<img
 					src={image.src}
+					loading="lazy"
+					decoding="async"
 					alt={title}
 					width={imageWidth}
 					height={imageHeight}
