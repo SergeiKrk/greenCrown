@@ -289,7 +289,7 @@ export default function FormOption({ titleForm, idForm, activateCaptchaOnFocus =
 				{error && <p className="mt-2 text-xs text-red-500">{error}</p>}
 
 				<p className="mt-3 text-xs text-slate-700 dark:text-slate-200">
-					Нажимая на кнопку Вы соглашаетесь c <a className="underline underline-offset-2" href="/politic">политикой конфиденциальности</a>
+					Нажимая на кнопку Вы соглашаетесь c <a className="text-emerald-800 underline underline-offset-2 hover:text-emerald-900 dark:text-emerald-300 dark:hover:text-emerald-200" href="/politic">политикой конфиденциальности</a>
 				</p>
 			</form>
 		</>
