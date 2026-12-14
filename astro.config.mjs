@@ -53,8 +53,8 @@ export default defineConfig({
       rollupOptions: {
         output: {
           assetFileNames: "assets/[name][extname]",
-          chunkFileNames: "assets/[name].js",
-          entryFileNames: "assets/[name].js",
+          chunkFileNames: "assets/[name]-[hash].js",
+          entryFileNames: "assets/[name]-[hash].js",
         },
       },
     },
