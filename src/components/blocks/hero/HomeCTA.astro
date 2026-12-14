@@ -24,7 +24,25 @@ const avatars = [
 	{ image: { src: user3.src, alt: 'user name' } },
 	{ image: { src: user4.src, alt: 'user name' } }
 ]
-const titleForm = 'uiiufhe'
+function heroLayer(src: ImageMetadata, name: string, sizes: string, widths: number[]) {
+	const variants = widths
+		.filter((width) => width < src.width)
+		.map((width) => `/hero/${name}-${width}.webp ${width}w`)
+
+	return {
+		src: src.src,
+		srcSet: [...variants, `${src.src} ${src.width}w`].join(', '),
+		sizes,
+		width: src.width,
+		height: src.height
+	}
+}
+
+const ground = heroLayer(lugdoroga, 'lugdoroga', '(min-width: 1024px) 50vw, 100vw', [480, 768, 1024])
+const skyline = heroLayer(moskvasiti, 'moskvasiti', '(min-width: 1024px) 35vw, 70vw', [320, 560, 800])
+const leftTree = heroLayer(derevolev, 'derevolev', '(min-width: 1024px) 13vw, 25vw', [160, 320])
+const rightTree = heroLayer(derevopr, 'derevopr', '(min-width: 1024px) 20vw, 40vw', [240, 420])
+const team = heroLayer(obrabotchiki, 'holodnyj-tuman', '(min-width: 1024px) 13vw, 25vw', [160, 320])
 ---
 
 <Section
@@ -59,11 +77,11 @@ const titleForm = 'uiiufhe'
 		</Col>
 		<Col span="6">
 			<HeroDynamicScroll
-				lugdoroga={lugdoroga}
-				moskvasiti={moskvasiti}
-				derevolev={derevolev}
-				derevopr={derevopr}
-				obrabotchiki={obrabotchiki}
+				lugdoroga={ground}
+				moskvasiti={skyline}
+				derevolev={leftTree}
+				derevopr={rightTree}
+				obrabotchiki={team}
 				client:load
 			/>
 		</Col>

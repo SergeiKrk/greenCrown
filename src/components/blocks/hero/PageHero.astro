@@ -24,6 +24,8 @@ const { id = 'intro', heroImg, title, text } = Astro.props
 			src={heroImg}
 			alt=`${title}`
 			width={370}
+			loading="eager"
+			fetchpriority="high"
 			class="top-0 -mb-5 -ml-10 transition delay-150 duration-700 ease-in-out group-hover:translate-x-10"
 			transition:name={title}
 		/>

@@ -101,31 +101,32 @@ const HeroDynamicScroll = ({ lugdoroga, moskvasiti, derevolev, derevopr, obrabot
 		<div ref={sectionBgRef} className="section__bg relative h-full w-full">
 			<img
 				ref={lugdorogaRef}
-				src={lugdoroga.src}
+				{...lugdoroga}
+				fetchPriority="high"
 				alt="GreenCrown - Уход за зелеными насаждениями"
 				className="absolute -bottom-[320px] left-0 z-20 w-full translate-y-10 object-cover transition-all duration-[0.7s] sm:-bottom-[420px] lg:bottom-0"
 			/>
 			<img
 				ref={moskvasitiRef}
-				src={moskvasiti.src}
+				{...moskvasiti}
 				alt="GreenCrown - Уход за зелеными насаждениями"
 				className="absolute -bottom-[230px] left-0 z-10 ml-[15%] w-[70%] translate-y-10 object-cover transition-all duration-[0.5s] sm:-bottom-[330px] lg:bottom-[40%]"
 			/>
 			<img
 				ref={derevolevRef}
-				src={derevolev.src}
+				{...derevolev}
 				alt="GreenCrown - Уход за зелеными насаждениями"
 				className="translate-y-50 absolute -bottom-[250px] left-0 z-20 -ml-[8%] w-[25%] object-cover transition-all duration-[0.7s] sm:-bottom-[350px] lg:bottom-[40%]"
 			/>
 			<img
 				ref={derevoprRef}
-				src={derevopr.src}
+				{...derevopr}
 				alt="GreenCrown - Уход за зелеными насаждениями"
 				className="translate-y-50 absolute -bottom-[250px] right-0 z-20 -mr-[5%] w-[40%] object-cover transition-all duration-[0.7s] sm:-bottom-[350px] lg:bottom-[35%]"
 			/>
 			<img
 				ref={obrabotchikiRef}
-				src={obrabotchiki.src}
+				{...obrabotchiki}
 				alt="GreenCrown - Уход за зелеными насаждениями"
 				className="translate-y-50 absolute -bottom-[290px] right-0 z-30 mr-[22%] w-[25%] object-cover transition-all duration-[0.7s] sm:-bottom-[390px] lg:bottom-[20%]"
 			/>
