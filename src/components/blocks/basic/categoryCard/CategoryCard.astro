@@ -11,7 +11,7 @@ type Props = {
 	imageWidth: number
 	imageHeight: number
 }
-const { link, title, text, image, imageWidth, imageHeight } = Astro.props
+const { link, title, text, image, imageWidth } = Astro.props
 ---
 
 <Col span="3" classes="flex flex-col gap-6 group">
@@ -21,9 +21,10 @@ const { link, title, text, image, imageWidth, imageHeight } = Astro.props
 		<Image
 			src={image}
 			alt=`${title} фото`
-			width={imageWidth}
-			height={imageHeight}
-			class="lg:rounded-4xl absolute -left-2 h-24 w-24 rounded-lg shadow-lg transition duration-300 ease-in-out group-hover:scale-110 lg:-left-6 lg:h-32 lg:w-32"
+			width={Math.min(imageWidth, 256)}
+			format="webp"
+			quality={65}
+			class="lg:rounded-4xl absolute -left-2 h-24 w-24 rounded-lg object-cover shadow-lg transition duration-300 ease-in-out group-hover:scale-110 lg:-left-6 lg:h-32 lg:w-32"
 		/>
 		<a class="z-10 flex flex-col py-5 pl-[110px] pr-6" href={link}>
 			<h3 class="mb-1 px-1 text-lg font-bold text-slate-900 dark:text-slate-200">
