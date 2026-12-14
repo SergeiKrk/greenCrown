@@ -84,7 +84,7 @@
 			})
 		})
 
-		const elements = document.querySelectorAll('.scroll-animation .col')
+		const elements = document.querySelectorAll('.scroll-animation .col:not(.home-hero .col)')
 
 		elements.forEach((element) => {
 			observer.observe(element)
