@@ -210,10 +210,9 @@ const images = [
 	<h2 class="sr-only">Лечение по видам деревьев</h2>
 	<section
 		class="mt-42 mx-auto mb-6 max-w-[1200px] bg-neutral-100/80 p-6 2xl:mb-0 2xl:mt-12 2xl:bg-white dark:bg-neutral-900"
-		aria-multiselectable="false"
 	>
 		<div class="md:flex md:flex-row">
-			<div class="text-slate-500 dark:text-slate-300">
+			<div class="text-slate-700 dark:text-slate-300">
 				<div class="relative p-6 pb-0 pr-0">
 					<figure class="relative z-10">
 						<blockquote class="p-6 leading-relaxed">
@@ -244,12 +243,14 @@ const images = [
 				<div
 					class="animate__animated animate__rubberBand z-10 block rounded-md px-8 py-4 pr-6 md:border-r-8 md:border-[#2FAF83] md:bg-neutral-50 2xl:w-[600px] dark:bg-neutral-800"
 				>
-					<FormOption idForm="1" titleForm={SEO.title} client:load />
+					<FormOption activateCaptchaOnFocus idForm="1" titleForm={SEO.title} client:load />
 				</div>
 				<Image
 					class="hidden -translate-x-16 object-contain transition delay-150 duration-700 ease-in-out group-hover:translate-x-0 md:block"
 					src={Grut}
-					alt="grut"
+					alt=""
+					loading="lazy"
+					quality={65}
 					width={Grut.width / 2}
 					height={Grut.height / 2}
 				/>

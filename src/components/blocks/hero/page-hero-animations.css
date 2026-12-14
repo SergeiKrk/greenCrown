@@ -1,5 +1,3 @@
-@import 'animate.css/source/bouncing_entrances/bounceInRight.css';
-@import 'animate.css/source/fading_entrances/fadeInLeftBig.css';
 @import 'animate.css/source/attention_seekers/rubberBand.css';
 
 .animate__animated {
@@ -7,8 +5,6 @@
 	animation-fill-mode: both;
 }
 
-.animate__bounceInRight { animation-name: bounceInRight; }
-.animate__fadeInLeftBig { animation-name: fadeInLeftBig; }
 .animate__rubberBand { animation-name: rubberBand; }
 
 @media (prefers-reduced-motion: reduce) {

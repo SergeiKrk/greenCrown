@@ -12,18 +12,22 @@ type Props = {
 	classes?: string
 }
 const { id = 'intro', heroImg, title, text } = Astro.props
+const widths = [240, 370, 520, 740].filter((width) => width <= heroImg.width)
 ---
 
 <section
 	id={id}
 	class=`group bg-neutral-50 dark:bg-neutral-900 flex 2xl:flex-row items-center overflow-hidden`
 >
-	<!-- <HeroDynamicScrollPage heroImg={heroImg} heroAlt={title} /> -->
-	<div class="animate__animated animate__fadeInLeftBig basis-64 2xl:basis-1/4">
+	<div class="basis-64 2xl:basis-1/4">
 		<Image
 			src={heroImg}
 			alt=`${title}`
-			width={370}
+			width={Math.min(370, heroImg.width)}
+			widths={widths}
+			sizes="(min-width: 1536px) 25vw, 256px"
+			format="webp"
+			quality={64}
 			loading="eager"
 			fetchpriority="high"
 			class="top-0 -mb-5 -ml-10 transition delay-150 duration-700 ease-in-out group-hover:translate-x-10"
@@ -32,7 +36,7 @@ const { id = 'intro', heroImg, title, text } = Astro.props
 	</div>
 	<div class="absolute 2xl:relative 2xl:basis-2/4">
 		<header
-			class="animate__animated animate__bounceInRight page-header 2xl:py-26 py-12 text-center"
+			class="page-header 2xl:py-26 py-12 text-center"
 		>
 			<h1
 				class="page-header__title bg-neutral-100/70 2xl:bg-neutral-100/10 dark:bg-slate-800/70 dark:2xl:bg-slate-950/10"

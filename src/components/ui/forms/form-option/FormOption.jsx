@@ -30,7 +30,7 @@ const TABS = [
 	}
 ]
 
-export default function FormOption({ titleForm, idForm }) {
+export default function FormOption({ titleForm, idForm, activateCaptchaOnFocus = false }) {
 	const [activeTabId, setActiveTabId] = useState('phone')
 	const [inputValue, setInputValue] = useState('')
 	const [error, setError] = useState('')
@@ -64,6 +64,10 @@ export default function FormOption({ titleForm, idForm }) {
 			return () => observer.disconnect()
 		}
 
+		if (activateCaptchaOnFocus) {
+			form.addEventListener('focusin', activate, { once: true })
+			return () => form.removeEventListener('focusin', activate)
+		}
 		const observer = new IntersectionObserver((entries) => {
 			if (entries.some((entry) => entry.isIntersecting)) {
 				activate()
@@ -76,7 +80,7 @@ export default function FormOption({ titleForm, idForm }) {
 			observer.disconnect()
 			form.removeEventListener('focusin', activate)
 		}
-	}, [])
+	}, [activateCaptchaOnFocus])
 	// Load captcha script if not present
 	useEffect(() => {
 		if (!captchaNeeded || window.smartCaptcha) return
@@ -130,6 +134,7 @@ export default function FormOption({ titleForm, idForm }) {
 
 	const handleSubmit = async (e) => {
 		e.preventDefault()
+		setCaptchaNeeded(true)
 		setError('')
 
 		const value = inputValue.trim()
@@ -223,7 +228,7 @@ export default function FormOption({ titleForm, idForm }) {
 
 	return (
 		<>
-			<p className="my-3 flex items-start text-xs">Выберите удобный способ связи:</p>
+			<p className="my-3 flex items-start text-xs text-slate-700 dark:text-slate-200">Выберите удобный способ связи:</p>
 
 			<ul className="flex items-center gap-1">
 				{TABS.map((tab) => (
@@ -283,8 +288,8 @@ export default function FormOption({ titleForm, idForm }) {
 
 				{error && <p className="mt-2 text-xs text-red-500">{error}</p>}
 
-				<p className="mt-3 text-xs">
-					Нажимая на кнопку Вы соглашаетесь c <a href="/politic">политикой конфиденциальности</a>
+				<p className="mt-3 text-xs text-slate-700 dark:text-slate-200">
+					Нажимая на кнопку Вы соглашаетесь c <a className="underline underline-offset-2" href="/politic">политикой конфиденциальности</a>
 				</p>
 			</form>
 		</>
