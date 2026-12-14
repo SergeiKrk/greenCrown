@@ -18,7 +18,7 @@ const { author, content, avatar } = Astro.props
 			<figure class="relative z-10">
 				<blockquote class="text-md p-6 leading-relaxed dark:text-green-50">
 					<p set:html={content} />
-					<figcaption class="flex flex-col items-start gap-2 p-2 pt-0 text-sm text-emerald-500">
+					<figcaption class="flex flex-col items-start gap-2 p-2 pt-0 text-sm text-emerald-800 dark:text-emerald-300">
 						<span
 							class="flex gap-1 text-amber-400"
 							role="img"
@@ -90,7 +90,7 @@ const { author, content, avatar } = Astro.props
 								</svg></span
 							>
 						</span>
-						<div class="flex items-center gap-4 pt-4 text-sm text-emerald-500">
+						<div class="flex items-center gap-4 pt-4 text-sm text-emerald-800 dark:text-emerald-300">
 							<Image
 								src={avatar}
 								alt="sdafs"

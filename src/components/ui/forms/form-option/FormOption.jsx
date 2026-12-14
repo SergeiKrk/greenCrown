@@ -38,7 +38,6 @@ export default function FormOption({ titleForm, idForm }) {
 	const [formTime, setFormTime] = useState('')
 	const [captchaNeeded, setCaptchaNeeded] = useState(false)
 
-	const wrapperRef = useRef(null)
 	const formRef = useRef(null)
 	const captchaContainerRef = useRef(null)
 	const captchaWidgetIdRef = useRef(null)
@@ -226,17 +225,14 @@ export default function FormOption({ titleForm, idForm }) {
 		<>
 			<p className="my-3 flex items-start text-xs">Выберите удобный способ связи:</p>
 
-			<ul className="flex items-center gap-1" role="tablist" ref={wrapperRef}>
-				{TABS.map((tab, index) => (
+			<ul className="flex items-center gap-1">
+				{TABS.map((tab) => (
 					<TabButton
 						key={tab.id}
 						isActive={activeTabId === tab.id}
 						icon={tab.icon}
 						label={tab.label}
-						tabId={`tab-label-${tab.id}fi`}
 						onClick={() => setActiveTabId(tab.id)}
-						posInSet={index + 1}
-						setSize={TABS.length}
 					/>
 				))}
 			</ul>
@@ -264,12 +260,12 @@ export default function FormOption({ titleForm, idForm }) {
 						placeholder={activeTab.placeholder}
 						required
 						autoComplete="off"
-						className="peer relative h-10 w-full rounded border border-slate-200 px-4 text-sm text-emerald-500 placeholder-transparent caret-pink-500 outline-none transition-all"
+						className="peer relative h-10 w-full rounded border border-slate-200 px-4 text-sm text-emerald-800 placeholder-transparent caret-pink-500 outline-none transition-all"
 					/>
 
 					<label
 						htmlFor={idInput}
-						className="absolute -top-2 left-2 z-[1] cursor-text bg-white px-2 text-xs text-slate-400 transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-sm peer-focus:-top-2 peer-focus:text-xs"
+						className="absolute -top-2 left-2 z-[1] cursor-text bg-white px-2 text-xs text-slate-600 transition-all peer-placeholder-shown:top-2.5 peer-placeholder-shown:text-sm peer-focus:-top-2 peer-focus:text-xs"
 					>
 						{activeTab.label}
 					</label>
@@ -280,7 +276,7 @@ export default function FormOption({ titleForm, idForm }) {
 				<button
 					type="submit"
 					disabled={isSubmitting}
-					className="mt-2 inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded border border-emerald-500 px-5 text-sm font-medium tracking-wide text-emerald-500 transition duration-300 hover:border-emerald-600 hover:text-emerald-600 disabled:cursor-not-allowed disabled:opacity-50 md:mt-0 lg:mt-0 lg:py-2"
+					className="mt-2 inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded border border-emerald-500 px-5 text-sm font-medium tracking-wide text-emerald-800 transition duration-300 hover:border-emerald-600 hover:text-emerald-600 disabled:cursor-not-allowed disabled:opacity-50 md:mt-0 lg:mt-0 lg:py-2"
 				>
 					<span>{isSubmitting ? 'Отправка...' : 'Заказать консультацию'}</span>
 				</button>

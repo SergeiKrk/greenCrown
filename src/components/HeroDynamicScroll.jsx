@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 
 const HeroDynamicScroll = ({ lugdoroga, moskvasiti, derevolev, derevopr, obrabotchiki }) => {
 	const [scrollPosition, setScrollPosition] = useState(0)
-	const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+	const [mousePosition, setMousePosition] = useState(null)
 	const lugdorogaRef = useRef(null)
 	const moskvasitiRef = useRef(null)
 	const derevolevRef = useRef(null)
@@ -48,7 +48,6 @@ const HeroDynamicScroll = ({ lugdoroga, moskvasiti, derevolev, derevopr, obrabot
 	useEffect(() => {
 		const scaleValuePlus = 1 + scrollPosition * 0.0005
 		const scaleValuePlusMini = 1 + scrollPosition * 0.0002
-		const skewValuePlus = 1 + scrollPosition * 0.01
 		const scaleValueMinus = 1 - scrollPosition * 0.0005
 		if (lugdorogaRef.current) {
 			lugdorogaRef.current.style.transform = `translateY(${scrollPosition * 0.3}px) scale(${scaleValuePlusMini})`
@@ -91,8 +90,8 @@ const HeroDynamicScroll = ({ lugdoroga, moskvasiti, derevolev, derevopr, obrabot
 	// Обновление положения картинки на основе движения мыши и прокрутки
 	useEffect(() => {
 		if (obrabotchikiRef.current) {
-			const offsetX = (mousePosition.x - window.innerWidth / 2) * 0.07
-			const offsetY = (mousePosition.y - window.innerHeight / 2) * 0.05
+			const offsetX = mousePosition ? (mousePosition.x - window.innerWidth / 2) * 0.07 : 0
+			const offsetY = mousePosition ? (mousePosition.y - window.innerHeight / 2) * 0.05 : 0
 			obrabotchikiRef.current.style.transform = `translate(${offsetX}px, ${scrollPosition * 0.42 + offsetY}px)`
 		}
 	}, [mousePosition, scrollPosition])
@@ -102,33 +101,33 @@ const HeroDynamicScroll = ({ lugdoroga, moskvasiti, derevolev, derevopr, obrabot
 			<img
 				ref={lugdorogaRef}
 				{...lugdoroga}
-				fetchPriority="high"
 				alt="GreenCrown - Уход за зелеными насаждениями"
-				className="absolute -bottom-[320px] left-0 z-20 w-full translate-y-10 object-cover transition-all duration-[0.7s] sm:-bottom-[420px] lg:bottom-0"
+				className="absolute -bottom-[320px] left-0 z-20 w-full object-cover motion-safe:transition-transform duration-[0.7s] sm:-bottom-[420px] lg:bottom-0"
 			/>
 			<img
 				ref={moskvasitiRef}
 				{...moskvasiti}
+				fetchPriority="high"
 				alt="GreenCrown - Уход за зелеными насаждениями"
-				className="absolute -bottom-[230px] left-0 z-10 ml-[15%] w-[70%] translate-y-10 object-cover transition-all duration-[0.5s] sm:-bottom-[330px] lg:bottom-[40%]"
+				className="absolute -bottom-[230px] left-0 z-10 ml-[15%] w-[70%] object-cover motion-safe:transition-transform duration-[0.5s] sm:-bottom-[330px] lg:bottom-[40%]"
 			/>
 			<img
 				ref={derevolevRef}
 				{...derevolev}
 				alt="GreenCrown - Уход за зелеными насаждениями"
-				className="translate-y-50 absolute -bottom-[250px] left-0 z-20 -ml-[8%] w-[25%] object-cover transition-all duration-[0.7s] sm:-bottom-[350px] lg:bottom-[40%]"
+				className="absolute -bottom-[250px] left-0 z-20 -ml-[8%] w-[25%] object-cover motion-safe:transition-transform duration-[0.7s] sm:-bottom-[350px] lg:bottom-[40%]"
 			/>
 			<img
 				ref={derevoprRef}
 				{...derevopr}
 				alt="GreenCrown - Уход за зелеными насаждениями"
-				className="translate-y-50 absolute -bottom-[250px] right-0 z-20 -mr-[5%] w-[40%] object-cover transition-all duration-[0.7s] sm:-bottom-[350px] lg:bottom-[35%]"
+				className="absolute -bottom-[250px] right-0 z-20 -mr-[5%] w-[40%] object-cover motion-safe:transition-transform duration-[0.7s] sm:-bottom-[350px] lg:bottom-[35%]"
 			/>
 			<img
 				ref={obrabotchikiRef}
 				{...obrabotchiki}
 				alt="GreenCrown - Уход за зелеными насаждениями"
-				className="translate-y-50 absolute -bottom-[290px] right-0 z-30 mr-[22%] w-[25%] object-cover transition-all duration-[0.7s] sm:-bottom-[390px] lg:bottom-[20%]"
+				className="absolute -bottom-[290px] right-0 z-30 mr-[22%] w-[25%] object-cover motion-safe:transition-transform duration-[0.7s] sm:-bottom-[390px] lg:bottom-[20%]"
 			/>
 		</div>
 	)

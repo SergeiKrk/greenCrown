@@ -65,7 +65,7 @@
 				}
 			})
 			const close = modal.querySelector('.modal__close')
-			close.addEventListener('click', function (event) {
+			close?.addEventListener('click', function (event) {
 				event.stopPropagation()
 				closeModal(modal)
 			})

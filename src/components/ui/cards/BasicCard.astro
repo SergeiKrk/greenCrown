@@ -27,12 +27,13 @@ type Props = {
 	heading?: 'h2' | 'h3' | 'h4'
 	titleSize?: 'sm' | 'base' | 'lg' | 'xl'
 	image?: any
+	imageSizes?: string
 	icon?: string
 	link?: string
 	type?: 'image-top' | 'image-bottom'
 	classes?: string
 }
-const { title = '', subtitle, titleSize = 'xl', heading: Heading = 'h2', image, icon, link, type, classes } = Astro.props
+const { title = '', subtitle, titleSize = 'xl', heading: Heading = 'h2', image, imageSizes, icon, link, type, classes } = Astro.props
 ---
 
 <Card classes={classes} link={link}>
@@ -42,8 +43,11 @@ const { title = '', subtitle, titleSize = 'xl', heading: Heading = 'h2', image, 
 				src={image}
 				alt={title}
 				class={type === 'image-bottom' ? 'order-2' : ''}
-				width={600}
-				height={400}
+				width={imageSizes ? Math.min(image.width, 720) : 600}
+				height={imageSizes ? undefined : 400}
+				widths={imageSizes ? [320, 480, 640, 720].filter((width) => width <= image.width) : undefined}
+				sizes={imageSizes}
+				quality={imageSizes ? 72 : undefined}
 				transition:name={title}
 			/>
 		)

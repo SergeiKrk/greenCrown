@@ -29,20 +29,17 @@ function isActivePath(currentPath: string): boolean {
 				</div>
 			</a>
 
-			<!-- Чекбокс для управления меню на мобильных устройствах -->
-			<input type="checkbox" id="header-toggle" class="header__toggle-checkbox" />
-
 			<!-- Кнопка для открытия/закрытия меню на мобильных устройствах -->
-			<label for="header-toggle" class="header__toggle" aria-label="Toggle navigation">
-				<div class="header__toggle-inner">
+			<button type="button" class="header__toggle" aria-label="Меню" aria-expanded="false" aria-controls="header-menu">
+				<span class="header__toggle-inner">
 					<span aria-hidden="true"></span>
 					<span aria-hidden="true"></span>
 					<span aria-hidden="true"></span>
-				</div>
-			</label>
+				</span>
+			</button>
 
 			<!-- Navigation links -->
-			<ul role="menubar" aria-label="Select page" class="header__menu">
+			<ul id="header-menu" role="menubar" aria-label="Select page" class="header__menu">
 				<li class="mb-2 flex items-center justify-between gap-4 border-b border-neutral-300/50 pb-2 sm:hidden">
 					<a class="whitespace-nowrap font-bold" href="tel:+79170504962">+7 917 050 49 62</a>
 					<Switcher />
@@ -202,9 +199,6 @@ function isActivePath(currentPath: string): boolean {
 	.header__submenu-link {
 		@apply py-2 pl-8 pr-2 hover:text-teal-700 2xl:text-sm [.header\_\_menu-item.open_&]:flex;
 	}
-	.header__toggle-checkbox {
-		@apply hidden;
-	}
 	.header__toggle {
 		@apply relative order-10 block h-10 w-10 shrink-0 self-center 2xl:hidden [&--open]:visible [&--open]:opacity-100;
 	}
@@ -215,18 +209,13 @@ function isActivePath(currentPath: string): boolean {
 		@apply absolute block h-0.5 transform rounded-full bg-neutral-900 transition-all duration-300 dark:bg-white;
 	}
 	.header__toggle-inner span:nth-child(1) {
-		@apply w-9/12 -translate-y-2 [.header\_\_toggle-checkbox:checked~.header\_\_nav_&]:w-6 [.header\_\_toggle-checkbox:checked~.header\_\_nav_&]:translate-y-0 [.header\_\_toggle-checkbox:checked~.header\_\_nav_&]:rotate-45;
+		@apply w-9/12 -translate-y-2 [.header\_\_toggle--open_&]:w-6 [.header\_\_toggle--open_&]:translate-y-0 [.header\_\_toggle--open_&]:rotate-45;
 	}
 	.header__toggle-inner span:nth-child(2) {
-		@apply w-6 [.header\_\_toggle-checkbox:checked~.header\_\_nav_&]:-rotate-45;
+		@apply w-6 [.header\_\_toggle--open_&]:-rotate-45;
 	}
 	.header__toggle-inner span:nth-child(3) {
-		@apply w-1/2 origin-top-left translate-y-2 [.header\_\_toggle-checkbox:checked~.header\_\_nav_&]:w-0;
-	}
-
-	/* Открытие меню на мобильных устройствах */
-	.header__toggle-checkbox:checked ~ .header__menu {
-		@apply visible opacity-100 backdrop-blur-sm;
+		@apply w-1/2 origin-top-left translate-y-2 [.header\_\_toggle--open_&]:w-0;
 	}
 
 	/* Открытие подменю на десктопах */
