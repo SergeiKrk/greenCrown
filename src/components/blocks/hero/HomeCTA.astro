@@ -23,10 +23,10 @@ const avatars = await Promise.all([user1, user2, user3, user4].map(async (src) =
 	const avatar = await getImage({ src, width: 96, format: 'webp', quality: 72 })
 	return { image: { src: avatar.src, alt: '' } }
 }))
-async function heroLayer(src: ImageMetadata, sizes: string, widths: number[]) {
+async function heroLayer(src: ImageMetadata, sizes: string, widths: number[], format: 'webp' | 'avif' = 'webp') {
 	const variants = await Promise.all(
 		widths.map(async (width) => {
-			const image = await getImage({ src, width, format: 'webp', quality: 68 })
+			const image = await getImage({ src, width, format, quality: format === 'avif' ? 54 : 62 })
 			return { src: image.src, width }
 		})
 	)
@@ -41,13 +41,15 @@ async function heroLayer(src: ImageMetadata, sizes: string, widths: number[]) {
 }
 
 const [ground, skyline, leftTree, rightTree, team] = await Promise.all([
-	heroLayer(lugdoroga, '(min-width: 1024px) 50vw, 100vw', [400, 640, 960, 1250]),
-	heroLayer(moskvasiti, '(min-width: 1024px) 35vw, 70vw', [280, 450, 640, 800]),
-	heroLayer(derevolev, '(min-width: 1024px) 13vw, 25vw', [120, 180, 320, 620]),
-	heroLayer(derevopr, '(min-width: 1024px) 20vw, 40vw', [180, 260, 420, 550]),
-	heroLayer(obrabotchiki, '(min-width: 1024px) 13vw, 25vw', [120, 180, 320])
+	heroLayer(lugdoroga, '(min-width: 1024px) 48vw, calc(100vw - 48px)', [400, 640, 768, 960, 1250], 'avif'),
+	heroLayer(moskvasiti, '(min-width: 1024px) 34vw, calc(70vw - 34px)', [280, 450, 560, 640, 800], 'avif'),
+	heroLayer(derevolev, '(min-width: 1024px) 12vw, calc(25vw - 12px)', [120, 180, 320, 620]),
+	heroLayer(derevopr, '(min-width: 1024px) 19vw, calc(40vw - 19px)', [180, 260, 320, 420, 550]),
+	heroLayer(obrabotchiki, '(min-width: 1024px) 12vw, calc(25vw - 12px)', [120, 180, 320])
 ])
 ---
+
+<link rel="preload" as="image" type="image/avif" imagesrcset={skyline.srcSet} imagesizes={skyline.sizes} fetchpriority="high" />
 
 <Section
 	id="intro"

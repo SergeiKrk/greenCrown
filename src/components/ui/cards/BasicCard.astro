@@ -47,7 +47,8 @@ const { title = '', subtitle, titleSize = 'xl', heading: Heading = 'h2', image, 
 				height={imageSizes ? undefined : 400}
 				widths={imageSizes ? [320, 480, 640, 720].filter((width) => width <= image.width) : undefined}
 				sizes={imageSizes}
-				quality={imageSizes ? 72 : undefined}
+				format={imageSizes ? 'avif' : undefined}
+				quality={imageSizes ? 52 : undefined}
 				transition:name={title}
 			/>
 		)
