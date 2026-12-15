@@ -61,8 +61,8 @@ h5 {
 h6 {
 	@apply text-base lg:text-lg;
 }
-main a {
-	@apply text-primary-500 hover:text-primary-600;
+main a:not(.button) {
+	@apply text-primary-700 hover:text-primary-800 dark:text-primary-300 dark:hover:text-primary-200;
 }
 .highlight {
 	@apply text-primary-500;
