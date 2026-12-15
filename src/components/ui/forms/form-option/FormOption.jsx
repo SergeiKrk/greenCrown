@@ -253,7 +253,7 @@ export default function FormOption({ titleForm, idForm, activateCaptchaOnFocus =
 				<input type="hidden" name="FormName" value={`${titleForm} [Форма №${idForm}]`} />
 				<input type="hidden" name="form_time" value={formTime} />
 				<input type="hidden" name="FormMethod" value={activeTabId} />
-				<input type="text" name="website" autoComplete="off" tabIndex="-1" className="hidden" />
+				<input type="text" name="website" autoComplete="off" tabIndex="-1" hidden />
 
 				<div className="relative my-2 flex flex-col lg:flex-row">
 					<input
