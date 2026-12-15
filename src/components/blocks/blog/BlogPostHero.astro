@@ -36,7 +36,7 @@ const { tags, title } = Astro.props
 				tags && (
 					<div class="post-header__tags">
 						{tags.map((tag: string) => (
-							<Badge name={tag} link={`/blog/tags/` + tag} classes="capitalize" />
+							<Badge name={tag} link={`/blog/tags/${tag}/`} classes="capitalize" />
 						))}
 					</div>
 				)

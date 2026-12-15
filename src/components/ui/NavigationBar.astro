@@ -12,7 +12,7 @@ import Logosrc from '../../assets/logoGreenCrown.png'
 // Determine current path
 const path = new URL(Astro.request.url).pathname
 function isActivePath(currentPath: string): boolean {
-	return path === currentPath || path === `${currentPath}/`
+	return path.replace(/\/$/, '') === currentPath.replace(/\/$/, '')
 }
 ---
 

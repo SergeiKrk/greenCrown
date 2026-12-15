@@ -35,7 +35,7 @@ const sortedPosts = allPosts.sort((a: any, b: any) => {
 			sortedPosts.map((post: any) => (
 				<Col span="4">
 					<Post
-						link={`/blog/${post.slug}`}
+						link={`/blog/${post.slug}/`}
 						title={post.data.title}
 						subtitle={`Автор: ${post.data.author} · ${new Date(post.data.pubDate).toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' })}`}
 						image={post.data.image}
