@@ -14,15 +14,10 @@ import Feature from '../components/blocks/features/FeatureList.astro'
 import Testimonials from '../components/blocks/Testimonials.astro'
 import FAQ from '../components/blocks/FAQ/Basic.astro'
 import { serviceAreas } from '../config/serviceArea'
-// - SEO
-const SEO = {
-	title: 'Уход за зелеными насаждениями: Защита и обработка деревьев',
-	description:
-		'Комплексный уход за зелеными насаждениями: лечение деревьев, защита от вредителей, профессиональное обслуживание участков'
-}
+import { configData } from '../config/config'
 ---
 
-<Layout title={SEO.title} description={SEO.description}>
+<Layout title={configData.siteTitle} description={configData.siteDescription}>
 	<script type="application/ld+json" set:html={JSON.stringify({
 		'@context': 'https://schema.org',
 		'@type': 'Organization',
@@ -49,5 +44,5 @@ const SEO = {
 	<Testimonials />
 
 	<FAQ classes="bg-slate-50 dark:bg-neutral-900/40" />
-	<CTA titleR="уходу за зелеными насаждениями и их лечению" titleForm={SEO.title} />
+	<CTA titleR="уходу за зелеными насаждениями и их лечению" titleForm={configData.siteTitle} />
 </Layout>

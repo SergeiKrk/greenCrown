@@ -62,41 +62,41 @@ export const footerNavigationData: FooterData = {
 					subCategory: 'Лечение деревьев',
 					subCategoryLink: '/lechenie-derevev/'
 				},
-				{ subCategory: 'Обследование деревьев', subCategoryLink: '/obsledovanie-derevev' },
-				{ subCategory: 'Лечение плодовых', subCategoryLink: '/lechenie-plodovyh' },
-				{ subCategory: 'Лечение хвойных', subCategoryLink: '/lechenie-hvoinih' },
-				{ subCategory: 'Лечение лиственных', subCategoryLink: '/lechenie-listvennyh' },
+				{ subCategory: 'Обследование деревьев', subCategoryLink: '/obsledovanie-derevev/' },
+				{ subCategory: 'Лечение плодовых', subCategoryLink: '/lechenie-plodovyh/' },
+				{ subCategory: 'Лечение хвойных', subCategoryLink: '/lechenie-hvoinih/' },
+				{ subCategory: 'Лечение лиственных', subCategoryLink: '/lechenie-listvennyh/' },
 				{
 					subCategory: 'Обработка от вредителей и инфекций',
-					subCategoryLink: '/obrabotka-dereva-ot-vreditelej'
+					subCategoryLink: '/obrabotka-dereva-ot-vreditelej/'
 				},
-				{ subCategory: 'Инъекции', subCategoryLink: '/inekcii-derevyam' },
-				{ subCategory: 'Подкормка и защита', subCategoryLink: '/podkormka-derevev' },
-				{ subCategory: 'Укрепление (Каблинг)', subCategoryLink: '/ukreplenie-derevev' }
+				{ subCategory: 'Инъекции', subCategoryLink: '/inekcii-derevyam/' },
+				{ subCategory: 'Подкормка и защита', subCategoryLink: '/podkormka-derevev/' },
+				{ subCategory: 'Укрепление (Каблинг)', subCategoryLink: '/ukreplenie-derevev/' }
 			]
 		},
 		{
 			category: 'Уход за деревьями',
 			subCategories: [
-				{ subCategory: 'Уход за деревьями', subCategoryLink: '/uhod-za-derevyami' },
-				{ subCategory: 'Опрыскивание', subCategoryLink: '/opryskivanie-derevev' },
-				{ subCategory: 'Санитарная обрезка', subCategoryLink: '/sanitarnaya-obrezka' },
-				{ subCategory: 'Омолаживающая обрезка', subCategoryLink: '/omolazhivayushchaya-obrezka' },
-				{ subCategory: 'Кронирование', subCategoryLink: '/kronirovanie' },
-				{ subCategory: 'Каблинг', subCategoryLink: '/ukreplenie-derevev' }
+				{ subCategory: 'Уход за деревьями', subCategoryLink: '/uhod-za-derevyami/' },
+				{ subCategory: 'Опрыскивание', subCategoryLink: '/opryskivanie-derevev/' },
+				{ subCategory: 'Санитарная обрезка', subCategoryLink: '/sanitarnaya-obrezka/' },
+				{ subCategory: 'Омолаживающая обрезка', subCategoryLink: '/omolazhivayushchaya-obrezka/' },
+				{ subCategory: 'Кронирование', subCategoryLink: '/kronirovanie/' },
+				{ subCategory: 'Каблинг', subCategoryLink: '/ukreplenie-derevev/' }
 			]
 		},
 		{
 			category: 'Уход за участком',
 			subCategories: [
-				{ subCategory: 'Уход за участком', subCategoryLink: '/uhod-za-sadom' },
-				{ subCategory: 'Обработка фунгицидами', subCategoryLink: '/obrabotka-fungicidami' },
-				{ subCategory: 'Борьба с борщевиком', subCategoryLink: '/unichtozhenie-borshchevika' },
-				{ subCategory: 'Посадка деревьев', subCategoryLink: '/posadka-derevev' },
-				{ subCategory: 'Аэрация почвы', subCategoryLink: '/aehraciya-pochvy' },
-				{ subCategory: 'Озеленение территории', subCategoryLink: '/ozelenenie-uchastka' },
-				{ subCategory: 'Уход за газоном', subCategoryLink: '/uhod-za-gazonom' },
-				{ subCategory: 'Прополка сорняков', subCategoryLink: '/propolka-sornyakov' }
+				{ subCategory: 'Уход за участком', subCategoryLink: '/uhod-za-sadom/' },
+				{ subCategory: 'Обработка фунгицидами', subCategoryLink: '/obrabotka-fungicidami/' },
+				{ subCategory: 'Борьба с борщевиком', subCategoryLink: '/unichtozhenie-borshchevika/' },
+				{ subCategory: 'Посадка деревьев', subCategoryLink: '/posadka-derevev/' },
+				{ subCategory: 'Аэрация почвы', subCategoryLink: '/aehraciya-pochvy/' },
+				{ subCategory: 'Озеленение территории', subCategoryLink: '/ozelenenie-uchastka/' },
+				{ subCategory: 'Уход за газоном', subCategoryLink: '/uhod-za-gazonom/' },
+				{ subCategory: 'Прополка сорняков', subCategoryLink: '/propolka-sornyakov/' }
 			]
 		},
 		{
@@ -104,15 +104,15 @@ export const footerNavigationData: FooterData = {
 			subCategories: [
 				{
 					subCategory: 'Обработка от вредителей',
-					subCategoryLink: '/obrabotka-uchastka-ot-vreditelej'
+					subCategoryLink: '/obrabotka-uchastka-ot-vreditelej/'
 				},
-				{ subCategory: 'Обработка от комаров', subCategoryLink: '/obrabotka-ot-komarov' },
-				{ subCategory: 'Обработка от клещей', subCategoryLink: '/obrabotka-ot-kleshchej' },
-				{ subCategory: 'Обработка от муравьев', subCategoryLink: '/obrabotka-ot-muravev' },
-				{ subCategory: 'Обработка от короеда', subCategoryLink: '/obrabotka-ot-koroeda' },
-				{ subCategory: 'Обработка от мышей', subCategoryLink: '/obrabotka-ot-myshey' },
-				{ subCategory: 'Обработка от крыс', subCategoryLink: '/obrabotka-ot-krys' },
-				{ subCategory: 'Борьба с кротами', subCategoryLink: '/borba-s-krotami' }
+				{ subCategory: 'Обработка от комаров', subCategoryLink: '/obrabotka-ot-komarov/' },
+				{ subCategory: 'Обработка от клещей', subCategoryLink: '/obrabotka-ot-kleshchej/' },
+				{ subCategory: 'Обработка от муравьев', subCategoryLink: '/obrabotka-ot-muravev/' },
+				{ subCategory: 'Обработка от короеда', subCategoryLink: '/obrabotka-ot-koroeda/' },
+				{ subCategory: 'Обработка от мышей', subCategoryLink: '/obrabotka-ot-myshey/' },
+				{ subCategory: 'Обработка от крыс', subCategoryLink: '/obrabotka-ot-krys/' },
+				{ subCategory: 'Борьба с кротами', subCategoryLink: '/borba-s-krotami/' }
 			]
 		}
 	],
