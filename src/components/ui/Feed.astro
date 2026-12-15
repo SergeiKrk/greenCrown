@@ -6,23 +6,25 @@
 // - Data: the data of the feed (consists of title, date, text, and image)
 // - classes: additional classes
 
+import { Image } from 'astro:assets'
+
 // Props
 type Props = {
 	data: Array<{
 		title: string
 		date?: string
 		text?: string
-		image?: string
+		image?: ImageMetadata
 	}>
 	classes?: string
 }
 const { data, classes } = Astro.props
 ---
 
-<ul aria-label="Календарь садовых работ" role="feed" class:list={['feed', { [`${classes}`]: classes }]}>
+<ul aria-label="Календарь садовых работ" role="list" class:list={['feed', { [`${classes}`]: classes }]}>
 	{
-		data.map((item) => (
-			<li role="article" class="feed__item">
+		data.map((item, index) => (
+			<li class="feed__item">
 				<span class="feed__item-date"> {item.date}</span>
 				<div class="feed__item-container">
 					<h2 class="feed__item-header">
@@ -31,7 +33,18 @@ const { data, classes } = Astro.props
 					</h2>
 					{item.image && (
 						<div class="feed__item-image">
-							<img src={item.image} alt={item.title} width="1000" height="500" />
+							<Image
+								src={item.image}
+								alt=""
+								width={Math.min(640, item.image.width)}
+								widths={[320, 480, 640, 800].filter((width) => width <= item.image!.width)}
+								sizes="(min-width: 1536px) 750px, (min-width: 1280px) 610px, (min-width: 1024px) 470px, calc(100vw - 96px)"
+								format="webp"
+								quality={66}
+								loading={index === 0 ? 'eager' : 'lazy'}
+								fetchpriority={index === 0 ? 'high' : undefined}
+								class="h-auto w-full"
+							/>
 						</div>
 					)}
 					<div class="feed__item-text basic-text" set:html={item.text} />

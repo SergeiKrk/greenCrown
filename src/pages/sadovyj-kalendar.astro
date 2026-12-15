@@ -8,7 +8,16 @@ import SimpleFeed from '../components/blocks/feeds/BasicFeed.astro'
 import CTA from '../components/blocks/CTA/BasicLight.astro'
 
 // Data
-import feedData from '../data/json-files/changelogData.json'
+import calendarMonths from '../data/json-files/changelogData.json'
+
+const images = import.meta.glob<ImageMetadata>('/src/assets/calendar/*.webp', {
+	eager: true,
+	import: 'default'
+})
+const feedData = calendarMonths.map((month) => ({
+	...month,
+	image: images[`/src/assets/calendar/${month.image}`]
+}))
 
 // Content
 // - SEO

@@ -11,14 +11,11 @@ import Row from '../../ui/Row.astro'
 // - UI
 import Feed from '../../ui/Feed.astro'
 
+import type { ComponentProps } from 'astro/types'
+
 // Props
 type Props = {
-	data: Array<{
-		title: string
-		date?: string
-		body?: string
-		listItems?: Array<{ listItem: string }>
-	}>
+	data: ComponentProps<typeof Feed>['data']
 	classes?: string
 }
 const { data, classes } = Astro.props
@@ -27,7 +24,7 @@ const { data, classes } = Astro.props
 <Section id="changelog">
 	<Row>
 		<Col span="2" />
-		<Col span="8">
+		<Col span="8" classes="skip-scroll-animation">
 			<Feed data={data} classes={classes} />
 		</Col>
 		<Col span="2" />
